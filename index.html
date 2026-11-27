@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title> Dashboard Event Archive</title>
+  <link rel="icon" type="image/png" href="/Logo Dignity.png" />
+  <!-- Google Fonts: Poppins (Secondary/UI), Barlow Condensed (Helvetica Now Display Condensed Black fallback), Pinyon Script (Title Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Pinyon+Script&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Helvetica Now Display Condensed"', '"Barlow Condensed"', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       BRAND COLOR PALETTE: DEEP CRIMSON MAROON (#780616 / #830000) & CRISP WHITE
+       Inspired by SSD DIGNITY Emblem
+       ========================================================================= */
+    :root,
+    [data-theme="light"] {
+      --brand-crimson: #780616;
+      --brand-crimson-deep: #4e030d;
+      --brand-crimson-bright: #a61c2e;
+      --brand-accent: #780616;
+      --brand-accent-soft: #b8293d;
+
+      --outer-bg: #ececec;
+      --outer-glow: radial-gradient(circle at 50% 0%, rgba(120, 6, 22, 0.07), rgba(255, 255, 255, 0.6) 55%, transparent 78%);
+      --shell-bg: #f8f8f8;
+      --shell-border: #ffffff;
+      --shell-shadow: 0 24px 60px rgba(24, 4, 7, 0.14);
+
+      --header-bg: #ffffff;
+      --header-border: #e6e2e3;
+      --header-text: #780616;
+      --header-sub: #6b5b5e;
+
+      --card-bg: #ffffff;
+      --card-border: #e8e2e3;
+      --card-shadow: 0 6px 20px rgba(45, 5, 11, 0.045);
+      --card-title: #2b0409;
+      --card-muted: #6e5d60;
+      --card-subtle-bg: #f7f4f4;
+      --card-divider: #ece6e7;
+
+      --bottom-card-bg: #ffffff;
+      --bottom-card-border: #e8e2e3;
+      --bottom-card-title: #2b0409;
+      --bottom-card-muted: #6e5d60;
+
+      --pill-track-bg: #f2eeee;
+      --pill-track-border: #dfd6d8;
+      --pill-text: #4f2c31;
+      --pill-hover: rgba(120, 6, 22, 0.08);
+
+      --table-head-bg: #f7f4f4;
+      --table-row-hover: #f4eded;
+      --input-bg: #f7f4f4;
+      --input-border: #dcd2d4;
+      --input-text: #2b0409;
+    }
+
+    [data-theme="hybrid"] {
+      --brand-crimson: #780616;
+      --brand-crimson-deep: #4e030d;
+      --brand-crimson-bright: #a61c2e;
+      --brand-accent: #780616;
+      --brand-accent-soft: #b8293d;
+
+      --outer-bg: #8a7c7e;
+      --outer-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.25), transparent 70%);
+      --shell-bg: #f3f0f0;
+      --shell-border: rgba(255, 255, 255, 0.72);
+      --shell-shadow: 0 24px 60px rgba(38, 3, 8, 0.28);
+
+      --header-bg: #780616;
+      --header-border: rgba(255, 255, 255, 0.18);
+      --header-text: #ffffff;
+      --header-sub: #f2d8dc;
+
+      --card-bg: #ffffff;
+      --card-border: rgba(120, 6, 22, 0.13);
+      --card-shadow: 0 6px 20px rgba(45, 5, 11, 0.055);
+      --card-title: #2b0409;
+      --card-muted: #6e5d60;
+      --card-subtle-bg: #f7f4f4;
+      --card-divider: #ece6e7;
+
+      /* Hybrid Mode: Bottom Bento cards in Deep Crimson Maroon with Crisp White text */
+      --bottom-card-bg: #5e0410;
+      --bottom-card-border: rgba(255, 255, 255, 0.18);
+      --bottom-card-title: #ffffff;
+      --bottom-card-muted: #edd1d5;
+
+      --pill-track-bg: rgba(54, 2, 9, 0.55);
+      --pill-track-border: rgba(255, 255, 255, 0.22);
+      --pill-text: #f7e4e7;
+      --pill-hover: rgba(255, 255, 255, 0.12);
+
+      --table-head-bg: #f7f4f4;
+      --table-row-hover: #f4eded;
+      --input-bg: #f7f4f4;
+      --input-border: #dcd2d4;
+      --input-text: #2b0409;
+    }
+
+    [data-theme="dark"] {
+      --brand-crimson: #780616;
+      --brand-crimson-deep: #3d020a;
+      --brand-crimson-bright: #b8293d;
+      --brand-accent: #ffffff;
+      --brand-accent-soft: #fda4af;
+
+      --outer-bg: #160205;
+      --outer-glow: radial-gradient(circle at 50% 0%, rgba(120, 6, 22, 0.48), rgba(255, 255, 255, 0.05) 45%, transparent 72%);
+      --shell-bg: #240308;
+      --shell-border: rgba(255, 255, 255, 0.22);
+      --shell-shadow: 0 24px 60px rgba(10, 1, 2, 0.85), 0 0 42px rgba(120, 6, 22, 0.32);
+
+      --header-bg: #32040b;
+      --header-border: rgba(255, 255, 255, 0.16);
+      --header-text: #ffffff;
+      --header-sub: #e6c8cd;
+
+      --card-bg: #36050c;
+      --card-border: rgba(255, 255, 255, 0.16);
+      --card-shadow: 0 8px 24px rgba(12, 1, 3, 0.48);
+      --card-title: #ffffff;
+      --card-muted: #dec0c5;
+      --card-subtle-bg: rgba(78, 6, 17, 0.72);
+      --card-divider: rgba(255, 255, 255, 0.14);
+
+      --bottom-card-bg: #36050c;
+      --bottom-card-border: rgba(255, 255, 255, 0.16);
+      --bottom-card-title: #ffffff;
+      --bottom-card-muted: #dec0c5;
+
+      --pill-track-bg: rgba(26, 2, 6, 0.85);
+      --pill-track-border: rgba(255, 255, 255, 0.22);
+      --pill-text: #f0d8dc;
+      --pill-hover: rgba(255, 255, 255, 0.12);
+
+      --table-head-bg: rgba(38, 3, 9, 0.94);
+      --table-row-hover: rgba(255, 255, 255, 0.07);
+      --input-bg: rgba(26, 2, 6, 0.88);
+      --input-border: rgba(255, 255, 255, 0.24);
+      --input-text: #ffffff;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background-color: var(--outer-bg);
+      background-image: var(--outer-glow);
+      color: var(--card-title);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Main Display Font: Helvetica Now Display Condensed Black */
+    .font-display-condensed {
+      font-family: 'Helvetica Now Display Condensed', 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+
+    /* Title Combination Script Font: Pinyon Script */
+    .font-title-script {
+      font-family: 'Pinyon Script', cursive;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bento-shell {
+      background-color: var(--shell-bg);
+      border: 1px solid var(--shell-border);
+      box-shadow: var(--shell-shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bento-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .bento-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bento-bottom-card {
+      background-color: var(--bottom-card-bg);
+      border: 1px solid var(--bottom-card-border);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Signature Deep Crimson Maroon & Crisp White Hero Card across ALL 3 Themes */
+    .hero-navy-card {
+      background: linear-gradient(155deg, #780616 0%, #57030f 58%, #380109 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 32px rgba(56, 2, 10, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Active Deep Crimson Pill on Light/Hybrid, Crisp White Pill on Dark */
+    .cohort-pill-active {
+      background: linear-gradient(135deg, #830000 0%, #630412 100%);
+      color: #ffffff !important;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(120, 6, 22, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    [data-theme="dark"] .cohort-pill-active,
+    [data-theme="hybrid"] .cohort-pill-active {
+      background: #ffffff;
+      color: #780616 !important;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      border: 1px solid #ffffff;
+    }
+
+    .theme-btn-active {
+      background: #780616;
+      color: #ffffff !important;
+      box-shadow: 0 2px 10px rgba(120, 6, 22, 0.35);
+    }
+
+    [data-theme="dark"] .theme-btn-active,
+    [data-theme="hybrid"] .theme-btn-active {
+      background: #ffffff;
+      color: #780616 !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .row-highlight {
+      animation: crimsonPulse 2.4s ease-out;
+    }
+
+    @keyframes crimsonPulse {
+      0% { background-color: rgba(120, 6, 22, 0.22); }
+      100% { background-color: transparent; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 6, 22, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 6, 22, 0.65);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-2.5 px-2 sm:py-6 sm:px-6 lg:px-8 antialiased selection:bg-[#780616] selection:text-white">
+
+  <!-- Main Bento Container Shell -->
+  <div class="bento-shell max-w-[1440px] mx-auto rounded-[20px] sm:rounded-[28px] overflow-hidden">
+
+    <!-- =======================================================================
+         1. TOP NAVIGATION BAR
+         ======================================================================= -->
+    <header class="bento-header px-3.5 sm:px-7 py-3.5 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
+        <!-- Left: SSD DIGNITY Inspired Crisp White & Deep Crimson Emblem + Title -->
+        <div class="flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+              <div class="w-9 h-9 sm:w-11 sm:h-11 items-center justify-center shrink-0">
+                <!-- Geometric Modern SVG Logo in Deep Crimson Maroon -->
+                 <img src="/Logo Dignity.png" alt="">
+               
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-baseline gap-1.5 sm:gap-2.5 flex-wrap">
+                  <h1 class="font-display-condensed text-xl sm:text-[28px] leading-none uppercase tracking-tight" style="color: var(--header-text);">
+                    DIGTA 2026
+                  </h1>
+                  <span class="font-title-script text-lg sm:text-2xl leading-none" style="color: var(--brand-accent);">
+                    Event Archive
+                  </span>
+                  <span id="headerTotalBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#780616] text-white border border-white/25">
+                    202 Orang
+                  </span>
+                  <span id="headerEventBadge" class="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border" style="background: var(--card-subtle-bg); border-color: var(--card-divider); color: var(--brand-accent);">
+                    15 Event
+                  </span>
+                </div>
+                <p class="text-[10.5px] sm:text-[11px] font-medium mt-0.5 leading-snug" style="color: var(--header-sub);">
+                  Dashboard Keaktifan &amp; Kepanitiaan
+                </p>
+              </div>
+            </div>
+
+            <!-- Mobile Quick Sync Trigger (Compact on < sm so title never squishes) -->
+            <button type="button" id="btnOpenSyncModalMobile" title="Sinkron Google Sheets" class="inline-flex sm:hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition-all cursor-pointer shrink-0" style="background: var(--pill-track-bg); border-color: var(--pill-track-border); color: var(--header-text);">
+              <span id="syncDotMobile" class="w-2 h-2 rounded-full bg-[#a61c2e]"></span>
+              <span id="syncTextMobile">Sync</span>
+            </button>
+
+            <!-- Tablet Actions (sm to lg): Sync + Theme Switcher -->
+            <div class="hidden sm:flex lg:hidden items-center gap-2 shrink-0">
+              <button type="button" id="btnOpenSyncModalTablet" title="Sinkron Google Sheets" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border transition-all cursor-pointer" style="background: var(--pill-track-bg); border-color: var(--pill-track-border); color: var(--header-text);">
+                <span id="syncDotTablet" class="w-2 h-2 rounded-full bg-[#a61c2e]"></span>
+                <span id="syncTextTablet">Sync</span>
+              </button>
+
+              <div class="flex items-center gap-1 p-1 rounded-full border" style="background: var(--pill-track-bg); border-color: var(--pill-track-border);">
+                <button type="button" data-theme-btn="light" title="Crisp White & Maroon" aria-label="Crisp White & Maroon" class="theme-switcher-btn theme-btn-active w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                  </svg>
+                </button>
+                <button type="button" data-theme-btn="hybrid" title="Crimson & White Hybrid" aria-label="Crimson & White Hybrid" class="theme-switcher-btn w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer" style="color: var(--pill-text);">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 3a9 9 0 000 18V3z" fill="currentColor"/>
+                  </svg>
+                </button>
+                <button type="button" data-theme-btn="dark" title="Deep Maroon Dark" aria-label="Deep Maroon Dark" class="theme-switcher-btn w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer" style="color: var(--pill-text);">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Secondary Control Row (< sm): Summary Badges + 3-Mode Theme Switcher -->
+          <div class="flex sm:hidden items-center justify-between gap-2 pt-2.5 mt-2.5 border-t" style="border-color: var(--header-border);">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="mobileTotalBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#780616] text-white">
+                202 Orang
+              </span>
+              <span id="mobileEventBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border" style="background: var(--card-subtle-bg); border-color: var(--card-divider); color: var(--brand-accent);">
+                15 Event
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1 p-0.5 rounded-full border shrink-0" style="background: var(--pill-track-bg); border-color: var(--pill-track-border);">
+              <button type="button" data-theme-btn="light" title="Crisp White & Maroon" aria-label="Crisp White & Maroon" class="theme-switcher-btn theme-btn-active w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+              </button>
+              <button type="button" data-theme-btn="hybrid" title="Crimson & White Hybrid" aria-label="Crimson & White Hybrid" class="theme-switcher-btn w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer" style="color: var(--pill-text);">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 3a9 9 0 000 18V3z" fill="currentColor"/>
+                </svg>
+              </button>
+              <button type="button" data-theme-btn="dark" title="Deep Maroon Dark" aria-label="Deep Maroon Dark" class="theme-switcher-btn w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer" style="color: var(--pill-text);">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Responsive Cohort Filter Pills (2x2 Grid on Mobile, Single Pill Bar on >= sm) -->
+        <nav aria-label="Filter Cohort" class="w-full lg:w-auto flex items-center">
+          <div class="grid grid-cols-2 sm:inline-flex items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full border w-full sm:w-auto sm:mx-auto" style="background: var(--pill-track-bg); border-color: var(--pill-track-border);">
+            <button type="button" id="pillCohortAll" data-cohort="all" class="cohort-pill cohort-pill-active px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all cursor-pointer">
+              Semua (202)
+            </button>
+            <button type="button" id="pillCohortDignity" data-cohort="DIGNITY" class="cohort-pill px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all cursor-pointer" style="color: var(--pill-text);">
+              DIGNITY (56)
+            </button>
+            <button type="button" id="pillCohortBidi25" data-cohort="Bidi25" class="cohort-pill px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all cursor-pointer" style="color: var(--pill-text);">
+              Bidi 2025 (61)
+            </button>
+            <button type="button" id="pillCohortBidi24" data-cohort="Bidi24" class="cohort-pill px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all cursor-pointer" style="color: var(--pill-text);">
+              Bidi 2024 (85)
+            </button>
+          </div>
+        </nav>
+
+        <!-- Right: Google Sheets Live Sync + 3-Mode Theme Switcher (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2.5">
+          <div class="inline-flex items-center p-1 rounded-full border" style="background: var(--pill-track-bg); border-color: var(--pill-track-border);">
+            <button type="button" id="btnOpenSyncModal" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer hover:opacity-90" style="color: var(--header-text);">
+              <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-[#a61c2e] shrink-0"></span>
+              <span id="syncStatusText">Sync Sekarang</span>
+            </button>
+            <button type="button" id="btnQuickSync" title="Sinkronkan Sekarang" aria-label="Sinkronkan Sekarang" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-black/10 transition-all cursor-pointer" style="color: var(--header-text);">
+              <svg id="quickSyncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="inline-flex items-center gap-1 p-1 rounded-full border" style="background: var(--pill-track-bg); border-color: var(--pill-track-border);">
+            <button type="button" data-theme-btn="light" title="Crisp White & Maroon" aria-label="Crisp White & Maroon" class="theme-switcher-btn theme-btn-active w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+            </button>
+            <button type="button" data-theme-btn="hybrid" title="Crimson & White Hybrid" aria-label="Crimson & White Hybrid" class="theme-switcher-btn w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer" style="color: var(--pill-text);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3a9 9 0 000 18V3z" fill="currentColor"/>
+              </svg>
+            </button>
+            <button type="button" data-theme-btn="dark" title="Deep Maroon Dark" aria-label="Deep Maroon Dark" class="theme-switcher-btn w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer" style="color: var(--pill-text);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         MAIN BENTO BODY
+         ======================================================================= -->
+    <main class="p-3 sm:p-6 lg:p-7 space-y-4 sm:space-y-5 lg:space-y-6">
+
+      <!-- =====================================================================
+           2. BARIS UTAMA BENTO GRID (3 Kolom: Kiri 3, Tengah 6, Kanan 3)
+           ===================================================================== -->
+      <section aria-label="Bento Grid Utama" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-stretch">
+
+        <!-- KOLOM KIRI (3 Kolom): Hero Card Atas + Kartu Progres Keikutsertaan Bawah -->
+        <div class="lg:col-span-3 flex flex-col gap-4 sm:gap-5 lg:gap-6">
+
+          <!-- Kolom Kiri Atas: Hero Card Deep Crimson & Crisp White Konsisten di Semua Tema -->
+          <div class="hero-navy-card rounded-[18px] sm:rounded-[22px] p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display-condensed text-xs uppercase tracking-wider text-white/90">
+                    Keaktifan Total
+                  </span>
+                  <span class="font-title-script text-base text-white leading-none">
+                    Summary
+                  </span>
+                </div>
+                <div class="mt-1.5 flex items-baseline gap-2 tabular-nums">
+                  <span id="heroActiveMain" class="font-display-condensed text-3xl sm:text-[34px] leading-none text-white tracking-tight">
+                    126 / 202
+                  </span>
+                  <span class="text-xs font-medium text-white/80">Orang</span>
+                </div>
+              </div>
+
+              <!-- Circular SVG Progress Ring (Crisp White) -->
+              <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                  <circle cx="28" cy="28" r="22" stroke="rgba(255,255,255,0.2)" stroke-width="5" fill="none"/>
+                  <circle id="heroRingCircle" cx="28" cy="28" r="22" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="138.23" stroke-dashoffset="52.00" style="transition: stroke-dashoffset 0.45s ease;"/>
+                </svg>
+                <span id="heroRingText" class="absolute text-[11px] font-extrabold text-white tabular-nums">
+                  62.4%
+                </span>
+              </div>
+            </div>
+
+            <!-- Secondary Stat: Distinction between 15 Unique Events & 473 Cumulative Assignments -->
+            <div class="mt-4 pt-3 border-t border-white/20 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-white/10 border border-white/15">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-white/75">Jumlah Event</div>
+                  <div id="heroUniqueEvents" class="font-display-condensed text-lg sm:text-xl leading-tight text-white tabular-nums mt-0.5">
+                    15 Event
+                  </div>
+                  <div id="heroExecutedEvents" class="text-[10px] text-white/80 tabular-nums mt-0.5">
+                    13 Terlaksana
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/10 border border-white/15">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-white/75">Total Penugasan</div>
+                  <div id="heroTotalAssignments" class="font-display-condensed text-lg sm:text-xl leading-tight text-white tabular-nums mt-0.5">
+                    473 Slot
+                  </div>
+                  <div id="heroAvgBadge" class="text-[10px] text-white/80 tabular-nums mt-0.5">
+                    Rata-rata <span class="text-white font-semibold">2</span>/org
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[10px] text-white/80">
+                <span>Akumulasi peran panitia aktif</span>
+                <span id="heroCohortTag" class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-white text-[#780616] shadow-sm shrink-0">
+                  Semua Cohort
+                </span>
+              </div>
+            </div>
+
+            <!-- Glowing Crisp White Area Sparkline -->
+            <div class="mt-3 relative h-[72px] w-full">
+              <canvas id="heroSparklineChart"></canvas>
+            </div>
+
+            <div class="mt-1 flex items-center justify-between text-[10px] text-white/75">
+              <span id="heroSparklineCaption">15 Kolom Event DIGTA</span>
+              
+            </div>
+          </div>
+
+          <!-- Kolom Kiri Bawah: Kartu Progres "Keikutsertaan" -->
+          <div class="bento-card rounded-[18px] sm:rounded-[22px] p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <h2 class="font-display-condensed text-lg uppercase tracking-tight" style="color: var(--card-title);">
+                    Keikutsertaan
+                  </h2>
+                  <span class="font-title-script text-lg leading-none" style="color: var(--brand-accent);">Cohort</span>
+                </div>
+                <p class="text-[11px]" style="color: var(--card-muted);">
+                  Partisipasi aktif per kelompok
+                </p>
+              </div>
+              <span id="partTotalBadge" class="text-xs font-extrabold tabular-nums shrink-0" style="color: var(--brand-accent);">
+                126 / 202
+              </span>
+            </div>
+
+            <div class="space-y-3 my-auto">
+              <!-- Row 1: DIGNITY -->
+              <div data-cohort-card="DIGNITY" class="cohort-progress-row p-2.5 rounded-xl transition-all cursor-pointer" style="background: var(--card-subtle-bg);">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-full text-white flex items-center justify-center shrink-0">
+                      <img src="/logo arcana.png" alt="">
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold truncate" style="color: var(--card-title);">DIGNITY (Direksi)</div>
+                      <div id="partDigSub" class="text-[10px] tabular-nums leading-snug" style="color: var(--card-muted);">56 / 56 orang &bull; 291 penugasan</div>
+                    </div>
+                  </div>
+                  <span id="partDigPct" class="text-xs font-extrabold tabular-nums shrink-0" style="color: var(--brand-accent);">100.0%</span>
+                </div>
+                <div class="mt-2 w-full h-1.5 rounded-full bg-[#780616]/15 overflow-hidden">
+                  <div id="partDigBar" class="h-full rounded-full bg-[#780616] transition-all duration-300" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <!-- Row 2: Bisnis Digital 2025 -->
+              <div data-cohort-card="Bidi25" class="cohort-progress-row p-2.5 rounded-xl transition-all cursor-pointer" style="background: var(--card-subtle-bg);">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                   <div class="w-8 h-8 rounded-full text-[#a61c2e] flex items-center justify-center shrink-0">
+                      <img src="/Logo Bidi.png" alt="Logo Bidi">
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold truncate" style="color: var(--card-title);">Bisnis Digital 2025</div>
+                      <div id="partB25Sub" class="text-[10px] tabular-nums leading-snug" style="color: var(--card-muted);">49 / 61 mhs &bull; 147 penugasan</div>
+                    </div>
+                  </div>
+                  <span id="partB25Pct" class="text-xs font-extrabold text-[#a61c2e] tabular-nums shrink-0">80.3%</span>
+                </div>
+                <div class="mt-2 w-full h-1.5 rounded-full bg-[#780616]/15 overflow-hidden">
+                  <div id="partB25Bar" class="h-full rounded-full bg-[#a61c2e] transition-all duration-300" style="width: 80.33%"></div>
+                </div>
+              </div>
+
+              <!-- Row 3: Bisnis Digital 2024 -->
+              <div data-cohort-card="Bidi24" class="cohort-progress-row p-2.5 rounded-xl transition-all cursor-pointer" style="background: var(--card-subtle-bg);">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                       <div class="w-8 h-8 rounded-full 15 text-[#6e5d60] flex items-center justify-center shrink-0">
+                     <img src="/Logo Bidi.png" alt="Logo Bidi">
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold truncate" style="color: var(--card-title);">Bisnis Digital 2024</div>
+                      <div id="partB24Sub" class="text-[10px] tabular-nums leading-snug" style="color: var(--card-muted);">21 / 85 mhs &bull; 35 penugasan</div>
+                    </div>
+                  </div>
+                  <span id="partB24Pct" class="text-xs font-extrabold text-[#c94a5a] tabular-nums shrink-0">24.7%</span>
+                </div>
+                <div class="mt-2 w-full h-1.5 rounded-full bg-[#780616]/15 overflow-hidden">
+                  <div id="partB24Bar" class="h-full rounded-full bg-[#c94a5a] transition-all duration-300" style="width: 24.71%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM TENGAH (6 Kolom): Top 10 Horizontal Capsule Bar Chart Atas + Divisi Top 10 Bawah -->
+        <div class="lg:col-span-6 flex flex-col gap-4 sm:gap-5 lg:gap-6">
+
+          <!-- Kolom Tengah Atas: Kartu "Top 10 Orang Teraktif" (Horizontal Capsule Bars) -->
+          <div class="bento-card rounded-[18px] sm:rounded-[22px] p-4 sm:p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <h2 class="font-display-condensed text-lg sm:text-xl uppercase tracking-tight" style="color: var(--card-title);">
+                    Top 10 Orang Teraktif
+                  </h2>
+                  <span class="font-title-script text-lg sm:text-xl leading-none" style="color: var(--brand-accent);">Leaderboard</span>
+                </div>
+                <p id="top10CardSubtitle" class="text-[11px] leading-snug" style="color: var(--card-muted);">
+                  Semua Cohort (202) &bull; Klik batang kapsul untuk sorot rincian
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btnClearBarSelect" type="button" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#780616] text-white hover:opacity-90 transition-opacity cursor-pointer">
+                  Reset Pilihan
+                </button>
+                <span id="top10MaxBadge" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-[#780616] text-white border border-white/25 tabular-nums">
+                  Maks: 8 Event
+                </span>
+              </div>
+            </div>
+
+            <div class="relative w-full h-[310px] sm:h-[285px]">
+              <canvas id="top10CapsuleChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Kolom Tengah Bawah: Kartu "Divisi Terbanyak Top 10" (Donut + Ranked List) -->
+          <div class="bento-card rounded-[18px] sm:rounded-[22px] p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <h2 class="font-display-condensed text-lg sm:text-xl uppercase tracking-tight" style="color: var(--card-title);">
+                    Divisi Terbanyak Top 10
+                  </h2>
+                  <span class="font-title-script text-lg sm:text-xl leading-none" style="color: var(--brand-accent);">Distribution</span>
+                </div>
+                <p id="divCardSubtitle" class="text-[11px]" style="color: var(--card-muted);">
+                  Distribusi peran dari 10 orang teraktif terpilih
+                </p>
+              </div>
+              <span id="divCountChip" class="px-2.5 py-1 rounded-full text-[11px] font-bold tabular-nums shrink-0" style="background: var(--card-subtle-bg); color: var(--card-muted);">
+                17 Divisi
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center my-auto">
+              <!-- Left: Thick Donut with Center Total -->
+              <div class="sm:col-span-5 relative h-[180px] sm:h-[185px] flex items-center justify-center">
+                <canvas id="divisionDonutChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span id="divDonutCenterTotal" class="font-display-condensed text-3xl leading-none tabular-nums" style="color: var(--card-title);">
+                    73
+                  </span>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider mt-0.5" style="color: var(--card-muted);">
+                    Penugasan
+                  </span>
+                </div>
+              </div>
+
+              <!-- Right: Ranked Division Breakdown with Mini Progress Bars (Full list on mobile, scrollable on desktop) -->
+              <div id="divisionBreakdownList" class="sm:col-span-7 space-y-2.5 sm:space-y-2 max-h-none sm:max-h-[205px] sm:overflow-y-auto pr-0 sm:pr-1">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN (3 Kolom): Profil Cohort Radar Atas + Proporsi Aktif Donut Bawah -->
+        <div class="lg:col-span-3 flex flex-col gap-4 sm:gap-5 lg:gap-6">
+
+          <!-- Kolom Kanan Atas: Kartu "Profil Cohort" (5-Dimension Radar Chart) -->
+          <div class="bento-card rounded-[18px] sm:rounded-[22px] p-4 sm:p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <h2 class="font-display-condensed text-lg uppercase tracking-tight" style="color: var(--card-title);">
+                    Profil Cohort
+                  </h2>
+                  <span class="font-title-script text-lg leading-none" style="color: var(--brand-accent);">Radar</span>
+                </div>
+                <p class="text-[11px]" style="color: var(--card-muted);">
+                  Perbandingan 5 dimensi keaktifan
+                </p>
+              </div>
+            </div>
+
+            <div class="relative w-full h-[250px] sm:h-[225px]">
+              <canvas id="cohortRadarChart"></canvas>
+            </div>
+
+            <div class="mt-1 pt-2 border-t flex items-center justify-center gap-3 text-[10px] font-semibold" style="border-color: var(--card-divider); color: var(--card-muted);">
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-[#780616]"></span> DIGNITY
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-[#c93649]"></span> Bidi '25
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-[#71717a]"></span> Bidi '24
+              </span>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan Bawah: Kartu "Proporsi Aktif" (Multi-Segment Donut + 4 Legends) -->
+          <div class="bento-card rounded-[18px] sm:rounded-[22px] p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <h2 class="font-display-condensed text-lg uppercase tracking-tight" style="color: var(--card-title);">
+                    Proporsi Aktif
+                  </h2>
+                  <span class="font-title-script text-lg leading-none" style="color: var(--brand-accent);">Share</span>
+                </div>
+                <p id="propSubtitle" class="text-[11px]" style="color: var(--card-muted);">
+                  Komposisi 202 orang terdata
+                </p>
+              </div>
+              <span id="propTotalN" class="text-[11px] font-bold tabular-nums" style="color: var(--brand-accent);">N = 202</span>
+            </div>
+
+            <!-- Donut Chart with Center Percentage -->
+            <div class="relative h-[150px] sm:h-[145px] w-full flex items-center justify-center my-1">
+              <canvas id="proportionDonutChart"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="propCenterPct" class="font-display-condensed text-2xl leading-none tabular-nums" style="color: var(--card-title);">62.4%</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider mt-0.5" style="color: var(--card-muted);">Aktif</span>
+              </div>
+            </div>
+
+            <!-- 4 Category Legend List -->
+            <div class="mt-2 space-y-1.5 text-[11px] tabular-nums">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 font-medium" style="color: var(--card-title);">
+                  <span class="w-2 h-2 rounded-full bg-[#780616]"></span> DIGNITY Aktif
+                </span>
+                <span id="propDigVal" style="color: var(--card-muted);">
+                  <strong style="color: var(--card-title);">27.7%</strong> (56)
+                </span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 font-medium" style="color: var(--card-title);">
+                  <span class="w-2 h-2 rounded-full bg-[#b8293d]"></span> Bidi 2025 Aktif
+                </span>
+                <span id="propB25Val" style="color: var(--card-muted);">
+                  <strong style="color: var(--card-title);">24.3%</strong> (49)
+                </span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 font-medium" style="color: var(--card-title);">
+                  <span class="w-2 h-2 rounded-full bg-[#e06c7b]"></span> Bidi 2024 Aktif
+                </span>
+                <span id="propB24Val" style="color: var(--card-muted);">
+                  <strong style="color: var(--card-title);">10.4%</strong> (21)
+                </span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 font-medium" style="color: var(--card-title);">
+                  <span class="w-2 h-2 rounded-full bg-[#a1a1aa]"></span> Belum Ikut
+                </span>
+                <span id="propZeroVal" style="color: var(--card-muted);">
+                  <strong style="color: var(--card-title);">37.6%</strong> (76)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           3. BARIS BAWAH BENTO GRID (2 Kolom: Kiri 7 Kolom, Kanan 5 Kolom)
+           ===================================================================== -->
+      <section aria-label="Tren & Rasio Keikutsertaan" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6">
+
+        <!-- Kiri (7 Kolom): "Tren Keikutsertaan Per Event" (Smooth Spline Area Chart) -->
+        <div class="lg:col-span-7 bento-bottom-card rounded-[18px] sm:rounded-[22px] p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-3">
+            <div>
+              <div class="flex items-baseline gap-2">
+                <h2 class="font-display-condensed text-lg sm:text-xl uppercase tracking-tight" style="color: var(--bottom-card-title);">
+                  Tren Keikutsertaan Per Event
+                </h2>
+                <span class="font-title-script text-lg sm:text-xl leading-none" style="color: var(--bottom-card-title);">Timeline</span>
+              </div>
+              <p id="eventTimelineSubtitle" class="text-[11px] leading-snug" style="color: var(--bottom-card-muted);">
+                Persentase kehadiran 3 cohort di 15 kolom event DIGTA 2026 (13 terlaksana)
+              </p>
+            </div>
+
+            <!-- Interactive Series Toggles in Header -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button type="button" data-series-idx="0" class="series-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-full text-[11px] font-semibold bg-[#780616] text-white border border-white/25 transition-all cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+                DIGNITY
+              </button>
+              <button type="button" data-series-idx="1" class="series-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-full text-[11px] font-semibold bg-[#c93649]/20 text-[#c93649] border border-[#c93649]/45 transition-all cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#c93649]"></span>
+                Bidi 2025
+              </button>
+              <button type="button" data-series-idx="2" class="series-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-full text-[11px] font-semibold bg-[#71717a]/20 text-[#71717a] border border-[#71717a]/45 transition-all cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#71717a]"></span>
+                Bidi 2024
+              </button>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[265px] sm:h-[245px]">
+            <canvas id="eventSplineChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Kanan (5 Kolom): "Rasio Ikut vs Tidak Ikut" (Grouped Capsule Bar Chart) -->
+        <div class="lg:col-span-5 bento-bottom-card rounded-[18px] sm:rounded-[22px] p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="flex items-baseline gap-2">
+                <h2 class="font-display-condensed text-lg sm:text-xl uppercase tracking-tight" style="color: var(--bottom-card-title);">
+                  Rasio Ikut vs Tidak Ikut
+                </h2>
+                <span class="font-title-script text-lg sm:text-xl leading-none" style="color: var(--bottom-card-title);">Ratio</span>
+              </div>
+              <p class="text-[11px]" style="color: var(--bottom-card-muted);">
+                Perbandingan persentase aktif per kelompok
+              </p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-semibold shrink-0" style="color: var(--bottom-card-muted);">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#780616] border border-white/40"></span> Ikut
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#a1a1aa]"></span> Tidak Ikut
+              </span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[240px] sm:h-[245px]">
+            <canvas id="ratioGroupedBarChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           4. BAGIAN BAWAH FULL-WIDTH: "Rincian Kepanitiaan Top 10 Orang Teraktif"
+           ===================================================================== -->
+      <section id="detailTableSection" aria-label="Rincian Kepanitiaan Top 10 Orang Teraktif" class="bento-card rounded-[18px] sm:rounded-[22px] overflow-hidden">
+        <div class="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b" style="border-color: var(--card-divider);">
+          <div>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <h2 class="font-display-condensed text-lg sm:text-xl uppercase tracking-tight" style="color: var(--card-title);">
+                Rincian Kepanitiaan Top 10 Orang Teraktif
+              </h2>
+              <span class="font-title-script text-lg sm:text-xl leading-none" style="color: var(--brand-accent);">Archive Details</span>
+              <span id="tableCohortPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#780616] text-white">
+                Semua (202)
+              </span>
+            </div>
+            <p class="text-xs mt-0.5 leading-snug" style="color: var(--card-muted);">
+              Daftar lengkap acara &amp; divisi dari 10 anggota paling aktif sesuai filter cohort aktif
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-80">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--card-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="tableSearchInput" type="text" placeholder="Cari nama, unit, event, atau divisi..." class="w-full pl-9 pr-3.5 py-2.5 sm:py-2 rounded-full text-xs border focus:outline-none focus:ring-2 focus:ring-[#780616]/40 transition-all" style="background: var(--input-bg); border-color: var(--input-border); color: var(--input-text);" />
+          </div>
+        </div>
+
+        <!-- Mobile Card Stack (< md): Zero Horizontal Scroll, Crisp Readability -->
+        <div id="top10MobileCards" class="block md:hidden p-3.5 space-y-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Desktop & Tablet Table (>= md) -->
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider border-b" style="background: var(--table-head-bg); border-color: var(--card-divider); color: var(--card-muted);">
+                <th class="py-3.5 pl-5 pr-3 w-20">Rank</th>
+                <th class="py-3.5 px-3 min-w-[190px]">Nama Lengkap</th>
+                <th class="py-3.5 px-3 min-w-[210px]">Cohort &amp; Unit/Prodi</th>
+                <th class="py-3.5 px-3 text-center w-32">Total Event</th>
+                <th class="py-3.5 pl-3 pr-5 min-w-[360px]">Daftar Kepanitiaan &amp; Divisi</th>
+              </tr>
+            </thead>
+            <tbody id="top10TableBody" class="divide-y text-xs" style="border-color: var(--card-divider);">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-4 sm:px-5 py-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-[11px]" style="border-color: var(--card-divider); color: var(--card-muted);">
+          <span id="tableFooterCount">Menampilkan 10 dari 10 orang teraktif</span>
+          <span id="tableFooterMeta" class="leading-snug">DIGTA 2026 Event Archive &bull; 202 Orang (56 Direksi DIGNITY, 61 Bidi 2025, 85 Bidi 2024)</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: SINKRONISASI REALTIME GOOGLE SHEETS
+       ========================================================================= -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bento-card w-full max-w-xl rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-2xl">
+      <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b flex items-center justify-between gap-2" style="border-color: var(--card-divider);">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-[#780616] text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-display-condensed text-base sm:text-lg uppercase tracking-tight truncate" style="color: var(--card-title);">
+              Sinkronisasi Realtime Google Sheets
+            </h3>
+            <p class="text-[11px] truncate" style="color: var(--card-muted);">
+              Tetap aktif meskipun dashboard sudah di-publish sebagai website
+            </p>
+          </div>
+        </div>
+        <button type="button" id="btnCloseSyncModal" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/10 transition-colors cursor-pointer shrink-0" style="color: var(--card-muted);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-4 max-h-[84vh] overflow-y-auto text-xs">
+        <div class="p-3.5 rounded-2xl border space-y-1.5" style="background: var(--card-subtle-bg); border-color: var(--card-divider); color: var(--card-title);">
+          <div class="font-bold text-[11px] uppercase tracking-wider" style="color: var(--brand-accent);">
+            Cara Agar Sinkronisasi Realtime Berjalan Setelah Publish Web:
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-[11px] leading-relaxed" style="color: var(--card-muted);">
+            <li>Buka Google Sheets kamu, klik <strong>Bagikan (Share)</strong> di kanan atas.</li>
+            <li>Ubah akses umum menjadi <strong>"Siapa saja yang memiliki link"</strong> dengan peran <strong>Pelihat (Viewer)</strong>.</li>
+            <li>Salin link Google Sheets dan tempel di kolom di bawah ini, lalu klik <strong>Hubungkan &amp; Sync</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Sheet URL Input -->
+        <div>
+          <label for="gsheetUrlInput" class="block font-bold mb-1.5" style="color: var(--card-title);">
+            Link Google Sheets atau Spreadsheet ID
+          </label>
+          <input id="gsheetUrlInput" type="text" placeholder="https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/edit..." class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-[#780616]/40" style="background: var(--input-bg); border-color: var(--input-border); color: var(--input-text);" />
+        </div>
+
+        <!-- Sheet Tab Names -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="tabDireksiInput" class="block text-[11px] font-semibold mb-1" style="color: var(--card-muted);">
+              Nama Tab Direksi
+            </label>
+            <input id="tabDireksiInput" type="text" value="Direksi" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-[#780616]/40" style="background: var(--input-bg); border-color: var(--input-border); color: var(--input-text);" />
+          </div>
+          <div>
+            <label for="tabBidi25Input" class="block text-[11px] font-semibold mb-1" style="color: var(--card-muted);">
+              Nama Tab Bidi 2025
+            </label>
+            <input id="tabBidi25Input" type="text" value="Bisnis Digital 2025" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-[#780616]/40" style="background: var(--input-bg); border-color: var(--input-border); color: var(--input-text);" />
+          </div>
+          <div>
+            <label for="tabBidi24Input" class="block text-[11px] font-semibold mb-1" style="color: var(--card-muted);">
+              Nama Tab Bidi 2024
+            </label>
+            <input id="tabBidi24Input" type="text" value="Bisnis Digital 2024" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-[#780616]/40" style="background: var(--input-bg); border-color: var(--input-border); color: var(--input-text);" />
+          </div>
+        </div>
+
+        <!-- Auto-Sync Interval + Shareable Link -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div>
+            <label for="autoSyncSelect" class="block text-[11px] font-semibold mb-1" style="color: var(--card-muted);">
+              Interval Auto-Sync Realtime
+            </label>
+            <select id="autoSyncSelect" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-[#780616]/40" style="background: var(--input-bg); border-color: var(--input-border); color: var(--input-text);">
+              <option value="15000">Setiap 15 detik (Cepat)</option>
+              <option value="30000" selected>Setiap 30 detik (Direkomendasikan)</option>
+              <option value="60000">Setiap 1 menit</option>
+              <option value="0">Manual saja</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" id="btnCopyShareUrl" class="w-full px-3 py-2 rounded-xl text-xs font-bold border hover:bg-[#780616]/10 transition-colors cursor-pointer flex items-center justify-center gap-1.5" style="border-color: var(--input-border); color: var(--card-title);">
+              <svg class="w-3.5 h-3.5" style="color: var(--brand-accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span>Salin Link Web Auto-Sync</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Status Banner -->
+        <div id="syncFeedbackBox" class="hidden p-3 rounded-xl text-[11px] font-medium"></div>
+
+        <!-- Action Footer -->
+        <div class="pt-3 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 border-t" style="border-color: var(--card-divider);">
+          <button type="button" id="btnResetSnapshot" class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border hover:bg-black/10 transition-colors cursor-pointer text-center" style="border-color: var(--input-border); color: var(--card-muted);">
+            Kembalikan Snapshot Awal
+          </button>
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button type="button" id="btnCancelSyncModal" class="flex-1 sm:flex-initial px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold hover:bg-black/10 transition-colors cursor-pointer" style="color: var(--card-muted);">
+              Tutup
+            </button>
+            <button type="button" id="btnConnectSheet" class="flex-1 sm:flex-initial px-4 py-2.5 sm:py-2 rounded-xl text-xs font-extrabold bg-[#780616] text-white shadow-md hover:bg-[#5e0410] transition-colors cursor-pointer">
+              Hubungkan &amp; Sync
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. INITIAL SNAPSHOT DATASET (202 People — Excluding Dekom Sheet)
+      // =========================================================================
+      const INITIAL_SNAPSHOT_DATA = [{"n":"Darien Rahma Syauqiah","k":"DIGNITY","u":"SECRETARIAT","r":{"ABCD Vol.1":"Logistik","DIGISCUP":"Acara","DIGISCUP Vol.2":"Konsumsi & Kesehatan","ABCD Vol.2":"Sekretaris"}},{"n":"Lyan Mareta","k":"DIGNITY","u":"SECRETARIAT","r":{"ABCD Vol.1":"Humas","DIGIVATHON":"PDD","DEMO DAY":"Dekorasi","DIGISCUP":"Sekretaris","DIGIMON & ODWP 7.0":"PDD","DILETRA 7.0":"Sekretaris","ABCD Vol.2":"PDD"}},{"n":"Ixeldha Neofine Az-Zahra","k":"DIGNITY","u":"SECRETARIAT","r":{"DIGIMON & ODWP 7.0":"Konsumsi & Kesehatan","DIGIPRO 7.0":"Sekretaris","DILETRA 7.0":"Kesehatan","FABULOUS 4.0":"Supervisor"}},{"n":"Shinta Rahmayanti","k":"DIGNITY","u":"SECRETARIAT","r":{"STUDI BANDING":"Sekretaris","DIGIMON & ODWP 7.0":"Sekretaris","DILETRA 7.0":"Kesehatan","DIGISCUP Vol.2":"Konsumsi & Kesehatan","FABULOUS 4.0":"Kesehatan"}},{"n":"Bilqis Nabilla Fitriani","k":"DIGNITY","u":"SECRETARIAT","r":{"ABCD Vol.1":"Konsumsi","DIGISCUP":"Bendahara","DILETRA 7.0":"Bendahara","DIGISCUP Vol.2":"Bendahara","ABCD Vol.2":"Bendahara"}},{"n":"Muhammad Hisyam Muammar","k":"DIGNITY","u":"SECRETARIAT","r":{"STUDI BANDING":"Bendahara","DEMO DAY":"Dekorasi","DIGIMON & ODWP 7.0":"Dekorasi","DIGIPRO 7.0":"Bendahara"}},{"n":"Muhammad Naufal Rizqi Auliya","k":"DIGNITY","u":"STRATEGY & SUCCESSION DEVELOPMENT","r":{"ABCD Vol.1":"Steering Committee","BELOVED 5.0":"Sponsorship","DIGISCUP":"Acara","ABCD Vol.2":"Steering Committee"}},{"n":"Riski Guntana","k":"DIGNITY","u":"STRATEGY & SUCCESSION DEVELOPMENT","r":{"ABCD Vol.1":"Logistik","BELOVED 5.0":"Logistik","DIGIVATHON":"Partnership","DEMO DAY":"Logistik","DIGIPRO 7.0":"Fasilitator","DILETRA 7.0":"Fasilitator","ABCD Vol.2":"Logistik"}},{"n":"Muhammad Fawaz Rafly","k":"DIGNITY","u":"STRATEGY & SUCCESSION DEVELOPMENT","r":{"ABCD Vol.1":"Logistik","BELOVED 5.0":"Sponsorship","DIGIVATHON":"Vice Project Manager","DIGISCUP":"Acara","DILETRA 7.0":"Sponsorship","ABCD Vol.2":"Logistik"}},{"n":"Jihan Nazeha Heristiano","k":"DIGNITY","u":"STRATEGY & SUCCESSION DEVELOPMENT","r":{"ABCD Vol.1":"Acara","DIGIVATHON":"Project Consultant","DEMO DAY":"Vice Project Manager","DIGIPRO 7.0":"Project Consultant","DIGISCUP Vol.2":"Project Consultant","ABCD Vol.2":"Acara"}},{"n":"Hania Khairunisa Widoni","k":"DIGNITY","u":"STRATEGY & SUCCESSION DEVELOPMENT","r":{"ABCD Vol.1":"Project Manager","BELOVED 5.0":"Acara","DIGIVATHON":"Partnership","STUDI BANDING":"Konsumsi & Kesehatan","DIGISCUP":"Project Consultant","DIGIMON & ODWP 7.0":"Project Consultant","DILETRA 7.0":"Sponsorship","ABCD Vol.2":"Acara"}},{"n":"Flory Abertha Tamba","k":"DIGNITY","u":"STRATEGY & SUCCESSION DEVELOPMENT","r":{"ABCD Vol.1":"Acara","DIGIVATHON":"Acara","DIGIMON & ODWP 7.0":"Vice Project Manager","DIGIPRO 7.0":"Dekorasi","DILETRA 7.0":"Project Consultant","ABCD Vol.2":"Project Manager"}},{"n":"Vebby Vina Amanda","k":"DIGNITY","u":"INTERNAL AFFAIRS","r":{"ABCD Vol.1":"Konsumsi","DIGISCUP":"PDD","DILETRA 7.0":"Humas","FABULOUS 4.0":"Steering Committee","ABCD Vol.2":"Humas"}},{"n":"Shireen Amini Jasmine","k":"DIGNITY","u":"INTERNAL AFFAIRS","r":{"DIGIVATHON":"Acara","STUDI BANDING":"Konsumsi & Kesehatan","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor","FABULOUS 4.0":"Acara"}},{"n":"Muhammad Surya Manggala","k":"DIGNITY","u":"INTERNAL AFFAIRS","r":{"DIGIPRO 7.0":"Logistik","DILETRA 7.0":"Logistik","FABULOUS 4.0":"Logistik"}},{"n":"Syahira Putri Asvia Fitriyanti","k":"DIGNITY","u":"INTERNAL AFFAIRS","r":{"BELOVED 5.0":"Acara","STUDI BANDING":"Humas","DIGIMON & ODWP 7.0":"Konsumsi & Kesehatan","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Dekorasi","FABULOUS 4.0":"Project Manager"}},{"n":"Nayla Naylufar","k":"DIGNITY","u":"EXTERNAL AFFAIRS","r":{"ABCD Vol.1":"Konsumsi","BELOVED 5.0":"Steering Committee","STUDI BANDING":"Steering Committee","DIGISCUP":"Humas","DILETRA 7.0":"Acara","COMPANY VISIT":"Steering Committee","ABCD Vol.2":"Logistik"}},{"n":"Cantika Aulia","k":"DIGNITY","u":"EXTERNAL AFFAIRS","r":{"BELOVED 5.0":"Humas","STUDI BANDING":"Vice Project Manager","DEMO DAY":"Humas","DIGIMON & ODWP 7.0":"Acara"}},{"n":"Violina Irawan Putri","k":"DIGNITY","u":"EXTERNAL AFFAIRS","r":{"BELOVED 5.0":"Project Manager","STUDI BANDING":"PDD","DEMO DAY":"PDD","DIGIMON & ODWP 7.0":"Acara","DIGIPRO 7.0":"PDD","DILETRA 7.0":"Mentor","FABULOUS 4.0":"PDD"}},{"n":"Nikeisha Benita","k":"DIGNITY","u":"EXTERNAL AFFAIRS","r":{"BELOVED 5.0":"Bendahara","DIGIVATHON":"Humas","STUDI BANDING":"Bendahara","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"Najla Salsabila","k":"DIGNITY","u":"EXTERNAL AFFAIRS","r":{"BELOVED 5.0":"Sponsorship","STUDI BANDING":"Project Manager","DIGISCUP Vol.2":"Acara","FABULOUS 4.0":"Fundraising"}},{"n":"Naisya Putri Nurmalasari","k":"DIGNITY","u":"EXTERNAL AFFAIRS","r":{"BELOVED 5.0":"Acara","DIGIVATHON":"Acara","STUDI BANDING":"Acara","DEMO DAY":"Acara","DILETRA 7.0":"Vice Project Manager"}},{"n":"Fayazza Rifga","k":"DIGNITY","u":"EXTERNAL AFFAIRS","r":{"BELOVED 5.0":"PDD","DIGIVATHON":"Partnership","STUDI BANDING":"Humas","DIGIMON & ODWP 7.0":"Humas","DIGIPRO 7.0":"Acara"}},{"n":"Murni Indah Sari","k":"DIGNITY","u":"CAREER ADVANCEMENT & INNOVATION","r":{"ABCD Vol.1":"Konsumsi","DIGIVATHON":"Steering Committee","DEMO DAY":"Konsumsi","DIGISCUP":"Steering Committee","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor","DIGISCUP Vol.2":"Steering Committee","ABCD Vol.2":"Konsumsi"}},{"n":"Muhammad Zaky Ramadan","k":"DIGNITY","u":"CAREER ADVANCEMENT & INNOVATION","r":{"BELOVED 5.0":"PDD","DIGIVATHON":"PDD","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor","DIGISCUP Vol.2":"PDD"}},{"n":"Alifa Sabita","k":"DIGNITY","u":"CAREER ADVANCEMENT & INNOVATION","r":{"DIGIVATHON":"Humas","STUDI BANDING":"Humas","DEMO DAY":"Humas","DIGIMON & ODWP 7.0":"Acara","DIGIPRO 7.0":"Humas","DILETRA 7.0":"Mentor","DIGISCUP Vol.2":"Humas"}},{"n":"Najma Hanifah","k":"DIGNITY","u":"CAREER ADVANCEMENT & INNOVATION","r":{"BELOVED 5.0":"Acara","DIGIVATHON":"Acara","DEMO DAY":"PDD","DIGIPRO 7.0":"PDD","DILETRA 7.0":"PDD","DIGISCUP Vol.2":"Humas"}},{"n":"Ananda Khaalishah Ardini","k":"DIGNITY","u":"CAREER ADVANCEMENT & INNOVATION","r":{"BELOVED 5.0":"Acara","DIGIVATHON":"Konsumsi & Kesehatan","STUDI BANDING":"Sekretaris","DIGIPRO 7.0":"Sponsorship","DIGISCUP Vol.2":"Humas","FABULOUS 4.0":"Sekretaris"}},{"n":"Kurnia Darma","k":"DIGNITY","u":"CAREER ADVANCEMENT & INNOVATION","r":{"DIGIVATHON":"Sekretaris","STUDI BANDING":"Acara","DEMO DAY":"Acara","DIGIPRO 7.0":"Acara","DILETRA 7.0":"Konsumsi","DIGISCUP Vol.2":"Project Manager"}},{"n":"Fadlan Haris Munandar","k":"DIGNITY","u":"CAREER ADVANCEMENT & INNOVATION","r":{"DIGIVATHON":"Sponsorship","DEMO DAY":"Sponsorship","DIGISCUP":"Project Manager","DIGIMON & ODWP 7.0":"Sponsorship","DIGIPRO 7.0":"Sponsorship","DIGISCUP Vol.2":"Acara","FABULOUS 4.0":"Logistik"}},{"n":"Ragil Lingardi Wiratama","k":"DIGNITY","u":"CAREER ADVANCEMENT & INNOVATION","r":{"DIGIVATHON":"Project Manager","DEMO DAY":"Acara","DIGIPRO 7.0":"Acara","DILETRA 7.0":"Sponsorship","DIGISCUP Vol.2":"Sekretaris"}},{"n":"Salma Hamidah Lestari","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"ABCD Vol.1":"Acara","DIGISCUP":"PDD","DILETRA 7.0":"Acara","ABCD Vol.2":"Humas"}},{"n":"Moch Nadlif Sidik Nurghina","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"BELOVED 5.0":"Sponsorship","DIGIVATHON":"Sponsorship","DIGIPRO 7.0":"Sponsorship"}},{"n":"Fauzan Zayidan Zidna Fann","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"BELOVED 5.0":"Logistik","DIGIVATHON":"Marketing","STUDI BANDING":"Logistik","DEMO DAY":"Fundraising","DIGIMON & ODWP 7.0":"Sponsorship","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor","FABULOUS 4.0":"Acara"}},{"n":"Khaira Nabila","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"DIGIVATHON":"PDD","DIGIMON & ODWP 7.0":"PDD","DIGISCUP Vol.2":"PDD"}},{"n":"Alla Salim Ali Muhammad Afif","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"STUDI BANDING":"Logistik","DEMO DAY":"Sponsorship","DIGIMON & ODWP 7.0":"Logistik","DIGIPRO 7.0":"Logistik","DILETRA 7.0":"Logistik","FABULOUS 4.0":"Acara"}},{"n":"Shalwa Salsabilla","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"BELOVED 5.0":"Bendahara","DIGIVATHON":"Humas","DIGIMON & ODWP 7.0":"Bendahara","DIGIPRO 7.0":"Acara","DILETRA 7.0":"Dekorasi","DIGISCUP Vol.2":"Humas"}},{"n":"Sofia Lidyanti","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"DIGIVATHON":"Fundraising","DIGIMON & ODWP 7.0":"Dekorasi","DIGIPRO 7.0":"Dekorasi","DILETRA 7.0":"Konsumsi","DIGISCUP Vol.2":"PDD"}},{"n":"Aura Kirani Ramadhani","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"BELOVED 5.0":"Konsumsi","DEMO DAY":"Dekorasi","DIGIMON & ODWP 7.0":"Dekorasi","DIGIPRO 7.0":"Fasilitator","DILETRA 7.0":"Fasilitator","FABULOUS 4.0":"Kesehatan"}},{"n":"Shelin Khanhaya Farhan","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"BELOVED 5.0":"Sekretaris","DIGIVATHON":"Sekretaris","DIGIPRO 7.0":"Acara","DILETRA 7.0":"Kesehatan","DIGISCUP Vol.2":"Sekretaris"}},{"n":"Bimo Aziz Assidiq","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"STUDI BANDING":"Logistik","DIGIPRO 7.0":"Logistik","DILETRA 7.0":"Logistik","FABULOUS 4.0":"Acara"}},{"n":"Muhammad Rasyid Syarif","k":"DIGNITY","u":"CREATIVE ECONOMY","r":{"STUDI BANDING":"PDD","DEMO DAY":"PDD","DILETRA 7.0":"Dekorasi","FABULOUS 4.0":"Logistik"}},{"n":"Reva Citra Lestari","k":"DIGNITY","u":"PEOPLE & ORGANIZATION CULTURE","r":{"ABCD Vol.1":"Acara","DIGISCUP":"Sekretaris","DIGIMON & ODWP 7.0":"Steering Committee","DIGIPRO 7.0":"Steering Committee","DILETRA 7.0":"Steering Committee","DIGISCUP Vol.2":"Logistik","ABCD Vol.2":"Konsumsi"}},{"n":"Fauzan Syahni Fadhilah","k":"DIGNITY","u":"PEOPLE & ORGANIZATION CULTURE","r":{"DIGIVATHON":"Sponsorship","DIGIMON & ODWP 7.0":"Logistik","DIGIPRO 7.0":"Project Manager","DILETRA 7.0":"Humas","DIGISCUP Vol.2":"Logistik"}},{"n":"Syaqira Kezia Azzahra","k":"DIGNITY","u":"PEOPLE & ORGANIZATION CULTURE","r":{"DIGIVATHON":"Acara","DIGIMON & ODWP 7.0":"Sponsorship","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Acara"}},{"n":"Alma Amalina Putri","k":"DIGNITY","u":"PEOPLE & ORGANIZATION CULTURE","r":{"STUDI BANDING":"Acara","DIGIMON & ODWP 7.0":"Project Manager","DIGIPRO 7.0":"Acara","DILETRA 7.0":"Dekorasi","DIGISCUP Vol.2":"Konsumsi & Kesehatan"}},{"n":"Aisyah Lintang Ayuni","k":"DIGNITY","u":"PEOPLE & ORGANIZATION CULTURE","r":{"STUDI BANDING":"Konsumsi & Kesehatan","DIGIMON & ODWP 7.0":"Dekorasi","DIGIPRO 7.0":"Acara","DILETRA 7.0":"Mentor","DIGISCUP Vol.2":"Logistik"}},{"n":"Wafa Riqqata Djildi","k":"DIGNITY","u":"PEOPLE & ORGANIZATION CULTURE","r":{"BELOVED 5.0":"Sekretaris","DIGIVATHON":"Marketing","DIGIMON & ODWP 7.0":"Acara","DIGIPRO 7.0":"Dekorasi","DILETRA 7.0":"Konsumsi","FABULOUS 4.0":"Humas"}},{"n":"Fahmi Fauzi Hidayat","k":"DIGNITY","u":"PEOPLE & ORGANIZATION CULTURE","r":{"DIGIVATHON":"Acara","STUDI BANDING":"Acara","DIGIMON & ODWP 7.0":"Humas","DIGIPRO 7.0":"Humas","DILETRA 7.0":"Project Manager"}},{"n":"Aurelia Bianca Martiza","k":"DIGNITY","u":"CREATIVE MEDIA & INFORMATION","r":{"ABCD Vol.1":"PDD","DIGISCUP":"PDD","DIGIPRO 7.0":"Konsumsi","DIGISCUP Vol.2":"PDD","ABCD Vol.2":"PDD"}},{"n":"Nizar Fazari","k":"DIGNITY","u":"CREATIVE MEDIA & INFORMATION","r":{"DEMO DAY":"Logistik","DIGIMON & ODWP 7.0":"Acara","DIGIPRO 7.0":"Kesehatan","DILETRA 7.0":"PDD","FABULOUS 4.0":"Acara"}},{"n":"Nisrina Na'ilah Syahidah","k":"DIGNITY","u":"CREATIVE MEDIA & INFORMATION","r":{"BELOVED 5.0":"PDD","DIGIVATHON":"Fundraising","STUDI BANDING":"PDD","DILETRA 7.0":"PDD"}},{"n":"A. Muh Zaky Putra Nuralim","k":"DIGNITY","u":"CREATIVE MEDIA & INFORMATION","r":{"STUDI BANDING":"PDD","DILETRA 7.0":"PDD"}},{"n":"I Gusti Ngurah Galang Mahesa Weda","k":"DIGNITY","u":"CREATIVE MEDIA & INFORMATION","r":{"DIGIVATHON":"Marketing","STUDI BANDING":"Logistik","DIGIPRO 7.0":"Sponsorship","DILETRA 7.0":"Sponsorship"}},{"n":"Zidan Nugraha","k":"DIGNITY","u":"CREATIVE MEDIA & INFORMATION","r":{"BELOVED 5.0":"PDD","DIGIVATHON":"PDD","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"Fawwaz Muhamad Fikri","k":"DIGNITY","u":"CREATIVE MEDIA & INFORMATION","r":{"DIGIVATHON":"PDD","STUDI BANDING":"Konsumsi & Kesehatan","DILETRA 7.0":"PDD","DIGISCUP Vol.2":"Acara"}},{"n":"ABDI MAULANA MA'RUP","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"ACHMAD ALFAR RIZKY","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Fundraising","DIGIMON & ODWP 7.0":"Logistik","DILETRA 7.0":"Mentor"}},{"n":"AKMAL NAZMUL UMAM SAEFULLOH","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGISCUP":"Humas","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"ALIA NATASYA SAEPUDIN","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Fundraising","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor","FABULOUS 4.0":"Fundraising"}},{"n":"ALVI AULIA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIMON & ODWP 7.0":"Dekorasi","FABULOUS 4.0":"Fundraising"}},{"n":"ALYA RAHMA FADIA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIPRO 7.0":"Kesehatan"}},{"n":"ALZANDHIKA ARIKHO BAGASKARA","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"ANDRETIAN ADITIYA","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"ARMYTA FEBRILIAN PAMUNGKAS","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIPRO 7.0":"Konsumsi","FABULOUS 4.0":"Bendahara"}},{"n":"ASMIRA SARI","k":"Bidi25","u":"Bisnis Digital 2025","r":{"BELOVED 5.0":"Humas","DEMO DAY":"Sponsorship","DIGIMON & ODWP 7.0":"Konsumsi & Kesehatan","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor","FABULOUS 4.0":"Humas"}},{"n":"AULIA SATRIA DARMA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"AZKA AZKIA CAHYANI","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"CATHERINE AULIA DINNA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DEMO DAY":"Kesehatan","DIGIMON & ODWP 7.0":"Konsumsi & Kesehatan","DIGIPRO 7.0":"Sekretaris","DILETRA 7.0":"Humas","FABULOUS 4.0":"Fundraising"}},{"n":"CELINE LUTHERAN SIMANJUNTAK","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Konsumsi & Kesehatan","DIGIPRO 7.0":"PDD","FABULOUS 4.0":"PDD"}},{"n":"CINDY CECILIA PASARIBU","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Humas","DIGIPRO 7.0":"Sponsorship","FABULOUS 4.0":"Sekretaris"}},{"n":"DAFFA RAMDYA BELVAZ","k":"Bidi25","u":"Bisnis Digital 2025","r":{"BELOVED 5.0":"Logistik","DEMO DAY":"Kesehatan","DIGISCUP":"Logistik","DIGIPRO 7.0":"Kesehatan","DIGISCUP Vol.2":"Logistik","FABULOUS 4.0":"Konsumsi & Kesehatan"}},{"n":"DAFFA ZHAFRAN KHAIRY","k":"Bidi25","u":"Bisnis Digital 2025","r":{"BELOVED 5.0":"Konsumsi","DEMO DAY":"Sponsorship","DIGIPRO 7.0":"Konsumsi","DILETRA 7.0":"Logistik"}},{"n":"DEVY NUR RIZKYANA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Konsumsi & Kesehatan","DIGIMON & ODWP 7.0":"Bendahara","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Konsumsi"}},{"n":"DIFA FITRIANI ANGGRAENI","k":"Bidi25","u":"Bisnis Digital 2025","r":{"BELOVED 5.0":"Humas","DIGIVATHON":"Marketing"}},{"n":"DILGA ALAISYA FATEHA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Marketing"}},{"n":"DIMAS PUTRA ANUGERAH SALSABILA","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"FACHRI ARIMAN HIDAYAT","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Sponsorship"}},{"n":"FALISHA RAHMA SAFITRI","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Acara","DIGIMON & ODWP 7.0":"Acara","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"FARHAN RIZQI ARIANDI","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Dekorasi & Logistik","DIGIPRO 7.0":"Logistik"}},{"n":"FARHATAN SABIL","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DEMO DAY":"Dekorasi","DIGIPRO 7.0":"Mentor"}},{"n":"FIKRY AHSIN HAFIDHULLAH","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"FITRIYANI NURSAMSUR","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Sponsorship","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"GARVAN HAFIZ IFTIHAR","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Dekorasi & Logistik","DIGIPRO 7.0":"Logistik","DILETRA 7.0":"Logistik"}},{"n":"IBRAHIM ABDURRAHMAN","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DEMO DAY":"Fundraising","DIGIPRO 7.0":"Humas","DILETRA 7.0":"Logistik"}},{"n":"HAIKAL RAFA SANTANA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Acara"}},{"n":"INSAN FARIED PRATAMA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIMON & ODWP 7.0":"Logistik"}},{"n":"IQBAL NUR ALAMSYAH","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DEMO DAY":"Logistik"}},{"n":"JUNDY AULIA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DILETRA 7.0":"PDD"}},{"n":"KAYLA LUTFIAH FAJRINA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Humas","DEMO DAY":"Humas","DIGIMON & ODWP 7.0":"Humas","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Humas"}},{"n":"LUSIANA MUHTAR","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DEMO DAY":"Sponsorship","DIGIMON & ODWP 7.0":"Konsumsi & Kesehatan"}},{"n":"M RUSLI NUR ISA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"BELOVED 5.0":"PDD","DIGIVATHON":"Partnership","DEMO DAY":"Project Manager","DIGIPRO 7.0":"Vice Project Manager"}},{"n":"MELROSTA ALIFA PASYA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"PDD","DIGIMON & ODWP 7.0":"PDD","DIGIPRO 7.0":"Dekorasi"}},{"n":"MIGUEL PRADANA MULIA","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"MOURINHO NOAH NADAPDAPITRI","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Dekorasi & Logistik","DIGIPRO 7.0":"Mentor"}},{"n":"MUHAMMAD FASYA FADHLURRAHMAN","k":"Bidi25","u":"Bisnis Digital 2025","r":{"BELOVED 5.0":"Logistik","DEMO DAY":"Logistik","DIGIPRO 7.0":"Logistik","DILETRA 7.0":"Logistik"}},{"n":"MUHAMMAD IHSANUL FITRAH","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Acara","DILETRA 7.0":"Acara"}},{"n":"MUHAMMAD RIFQI ABDUL ROPIQ","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIPRO 7.0":"Fasilitator","DILETRA 7.0":"Fasilitator"}},{"n":"NAISA AUREL SAKILA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Dekorasi & Logistik","DILETRA 7.0":"Sponsorship","DIGISCUP Vol.2":"Bendahara","FABULOUS 4.0":"Logistik"}},{"n":"NAKEISHYA SHABRINA FAWZA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DEMO DAY":"PDD","DIGIPRO 7.0":"PDD","FABULOUS 4.0":"PDD"}},{"n":"NANDA TIANA SABILA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"PDD","DEMO DAY":"PDD","DIGIPRO 7.0":"PDD","FABULOUS 4.0":"PDD"}},{"n":"NURIL NUR IMAN","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"PARSA FAKHIRA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Konsumsi & Kesehatan","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"RADITHYA MUHAMAD DIMYATI","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"RAFFAEL MERVEILLE KUO","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Dekorasi & Logistik","DIGISCUP":"Logistik","DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor","DIGISCUP Vol.2":"Logistik","FABULOUS 4.0":"Logistik"}},{"n":"RIFQI DZULFIKAR","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"RIKKY OKTAVIANUS SAGALA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"BELOVED 5.0":"Konsumsi","DEMO DAY":"Fundraising","DIGIPRO 7.0":"Logistik","DILETRA 7.0":"Sekretaris","FABULOUS 4.0":"Acara"}},{"n":"RIZKI SAPUTRA","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"RIZMA ZAHTI SAPUTRI","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Dekorasi & Logistik","DEMO DAY":"Fundraising","DIGIPRO 7.0":"Sekretaris","DILETRA 7.0":"Dekorasi","FABULOUS 4.0":"Bendahara"}},{"n":"RUMAISHA NURI SAFITRI","k":"Bidi25","u":"Bisnis Digital 2025","r":{"BELOVED 5.0":"Sekretaris","DIGIVATHON":"Sekretaris","DEMO DAY":"Bendahara","DIGIMON & ODWP 7.0":"Sekretaris","DIGIPRO 7.0":"Bendahara","DILETRA 7.0":"Acara"}},{"n":"SAQIFA AULIA CHRISTY","k":"Bidi25","u":"Bisnis Digital 2025","r":{}},{"n":"SARADIVA MAHULETTE","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Fundraising","DILETRA 7.0":"Kesehatan","FABULOUS 4.0":"Fundraising"}},{"n":"SEPTIAN HUSNA NULHAKIM","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"Partnership","DEMO DAY":"Logistik","DIGIPRO 7.0":"Mentor","FABULOUS 4.0":"Logistik"}},{"n":"SUCI ILMA MUTTAMALA","k":"Bidi25","u":"Bisnis Digital 2025","r":{"FABULOUS 4.0":"Fundraising"}},{"n":"SUMAYYAH ASY SYAKIRAH","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIVATHON":"PDD","DIGIPRO 7.0":"Fasilitator","DILETRA 7.0":"Fasilitator"}},{"n":"SUSI","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DILETRA 7.0":"Konsumsi"}},{"n":"Sultan Fathir","k":"Bidi25","u":"Bisnis Digital 2025","r":{"DIGIMON & ODWP 7.0":"Logistik"}},{"n":"AISYAH AULIA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"AJWAH NUR FAKIHAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"AKENZA CANTIKA AULIA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DILETRA 7.0":"Fasilitator"}},{"n":"ALFATH ZIYAULHAQQ ADZ DZIKRI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ALIEF NUGROHO YANUARI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ALIN NIHLAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ARIB MUHAMMAD SHAFWAN","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ASMA NADIA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ATEP MUHAMAD NUR RIZKI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"AWALI AQILA ALMUNAWA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"AZIZAH NUR HANIFAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"AZKIYA SHAFA SALSABILA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIVATHON":"Bendahara"}},{"n":"AZKY ARRIZALDI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"BRENDA JASMINE SILALAHI","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"BUDI ARYA NUGRAHA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"CHRISTHOPER A.P.GINTING","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DILETRA 7.0":"Mentor"}},{"n":"DANESH NOAH SURAWIJAYA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"DIMAS ARIF SUPRIATNA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Fasilitator","DILETRA 7.0":"Fasilitator"}},{"n":"EGI ZAINURR ANWAR","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ELIN NURHALIMAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ESTER JOGITA SIMANULLANG","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ESTHER EGA WIDYAKINANTI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"FATIMAH NAJLA QURROTA A'YUN","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"FIO QYLA ANOGA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIMON & ODWP 7.0":"Acara","DIGIPRO 7.0":"Humas","DILETRA 7.0":"Sponsorship"}},{"n":"FIRDHA AFIFAH RAHMADANI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"GADIZA KANAHAYA AZZAHRA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"GHINA GHAITSA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"HARASUL IMTINAN HASA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Fasilitator","DILETRA 7.0":"Fasilitator","FABULOUS 4.0":"Konsumsi & Kesehatan"}},{"n":"IKA PERMATA SARI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"IMANUEL ALBERT SITINJAK","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor","FABULOUS 4.0":"Humas"}},{"n":"INDANA RAFIFAH ASILAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ISTIAZAH NURFADILLAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"JAUHAR ABDAN SYAKURO","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"KADEK LEONY SWARI DEWI","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIMON & ODWP 7.0":"PDD","DILETRA 7.0":"Bendahara"}},{"n":"KAYLA ALYA MEVA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DILETRA 7.0":"Mentor"}},{"n":"KESHA YOLANDA JANUARTI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"KHAIRI FADHIL RABBANI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"LAUREN ANGELIKA SIMARMATA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"LAYLA FITRI RAMADHANI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"LUNA RACHEL SIMAGUNSONG","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"MALENDRA ATHAYA SUHENDAR","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"MANDA HASNA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"MARTIAN AZIZUL HAKIM","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"MUHAMAD YOGI ALFIANSYAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"MUHAMMAD FIKRARIZAL AMIER","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"MUTHIA TSUNAMI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NADHIRA ATHAYA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NAILA NASYWA SYAWALLY","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NAILA ULFA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NAOMI NAKHWAH KAMILA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Fasilitator","DILETRA 7.0":"Sekretaris"}},{"n":"NARAYA PUTRI FEDITA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NAUFAL RAKHA ZAKYAWAN","k":"Bidi24","u":"Bisnis Digital 2024","r":{"FABULOUS 4.0":"PDD"}},{"n":"NAURA ATHAYA KIRANI","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Mentor"}},{"n":"NAUVAL DZAKWAN BAIHAQI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NAYLA ZASKIANA RAHMATUNISA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NAZWA MUTHIA FADHILA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NENG NIA RAMADANI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NISA CAHYATI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NISWA AULIA HANIIFA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"NOVELA ALIKA BILQIS","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"NUNA MILARI","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIMON & ODWP 7.0":"PDD","DIGISCUP Vol.2":"Acara"}},{"n":"RADEN MEGA RIKE NOVALIA S.","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"RAJWA LUTFHIA MUMTAZ","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"REHABULA LUBNA ZULFA 'AZIZAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIPRO 7.0":"Mentor","DILETRA 7.0":"Mentor"}},{"n":"RESTI AYU WAHYUNING TIYAS","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"RHAIFAN ALFARIZY","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIVATHON":"Bendahara"}},{"n":"RIESTA CLAUDIA ARDYANTI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"RISKA WULAN SARI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"RIZKIA AMALIA PUTRI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"SABRINA AULIA RAHMA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DILETRA 7.0":"Acara"}},{"n":"SALWA NABILA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"SEPTINA MEI LESTARI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"SHEILLA ZAHRA SAVANA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"SHINDY ARLIA MARSHELLY","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"SITI AL FARAKHUL IQNA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"SRY WAHYUNITA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"STEPHANIE AGNES CLAUDIA NASUTION","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"SUPARYANTININGSIH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"SYIFA NURHASANAH","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"TIA AULIA CAHYANI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"YARIS PRATAMA","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGIMON & ODWP 7.0":"Sponsorship"}},{"n":"YUNDA PRAMESTI RIZKA LESTARI","k":"Bidi24","u":"Bisnis Digital 2024","r":{"DIGISCUP Vol.2":"Acara"}},{"n":"ZAHRA RAIHANA KAMILA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ZAKI AHMAD FAUZI","k":"Bidi24","u":"Bisnis Digital 2024","r":{}},{"n":"ZULFA NURFADILLAH SALSABILLA","k":"Bidi24","u":"Bisnis Digital 2024","r":{}}];
+
+      const BASE_EVENTS_ORDER = [
+        'ABCD Vol.1',
+        'BELOVED 5.0',
+        'DIGIVATHON',
+        'STUDI BANDING',
+        'DEMO DAY',
+        'DIGISCUP',
+        'DIGIMON & ODWP 7.0',
+        'DIGIPRO 7.0',
+        'DILETRA 7.0',
+        'DIGISCUP Vol.2',
+        'FABULOUS 4.0',
+        'COMPANY VISIT',
+        'ABCD Vol.2',
+        'DINECTION 4.0',
+        'MUMAS'
+      ];
+
+      const SHORT_LABEL_MAP = {
+        'ABCD Vol.1': 'ABCD 1',
+        'BELOVED 5.0': 'BELOVED',
+        'DIGIVATHON': 'DIGIVATHON',
+        'STUDI BANDING': 'STUDI BANDING',
+        'DEMO DAY': 'DEMO DAY',
+        'DIGISCUP': 'DIGISCUP 1',
+        'DIGIMON & ODWP 7.0': 'DIGIMON 7.0',
+        'DIGIPRO 7.0': 'DIGIPRO 7.0',
+        'DILETRA 7.0': 'DILETRA 7.0',
+        'DIGISCUP Vol.2': 'DIGISCUP 2',
+        'FABULOUS 4.0': 'FABULOUS 4.0',
+        'COMPANY VISIT': 'COMVIS',
+        'ABCD Vol.2': 'ABCD 2',
+        'DINECTION 4.0': 'DINECTION 4.0',
+        'MUMAS': 'MUMAS',
+        'BIDIFAIR 3.0': 'BIDIFAIR 3.0'
+      };
+
+      const DIVISION_COLORS = [
+        '#780616',
+        '#9e1427',
+        '#c93649',
+        '#e06c7b',
+        '#57030f',
+        '#b8293d',
+        '#f43f5e',
+        '#71717a',
+        '#a1a1aa',
+        '#881337',
+        '#be123c',
+        '#e11d48',
+        '#52525b',
+        '#9f1239',
+        '#fb7185',
+        '#4c0519',
+        '#fda4af'
+      ];
+
+      const LEAD_ROLES = new Set([
+        'Project Manager',
+        'Vice Project Manager',
+        'Steering Committee',
+        'Project Consultant',
+        'Sekretaris',
+        'Bendahara'
+      ]);
+
+      const DEFAULT_SHEET_ID = '16d81TlyGitcJUZtiK_cCI1qXbc0EiYB7zyqMrR2p_mQ';
+      const STORAGE_KEY_CFG = 'digta2026_gsheet_cfg_v2';
+      const STORAGE_KEY_DATA = 'digta2026_gsheet_records_v3';
+
+      // =========================================================================
+      // 2. STATE & CHART INSTANCES
+      // =========================================================================
+      let liveRecords = cloneRecords(INITIAL_SNAPSHOT_DATA);
+      let activeCohort = 'all';
+      let currentTheme = 'light';
+      let selectedPersonName = null;
+      let searchQuery = '';
+      let seriesVisibility = [true, true, true];
+
+      let syncConfig = {
+        sheetId: DEFAULT_SHEET_ID,
+        tabDireksi: 'Direksi',
+        tabBidi25: 'Bisnis Digital 2025',
+        tabBidi24: 'Bisnis Digital 2024',
+        intervalMs: 30000
+      };
+      let syncTimerId = null;
+      let lastSyncTime = null;
+      let isLiveSynced = false;
+      let isSyncingNow = false;
+
+      let heroSparklineChart = null;
+      let top10CapsuleChart = null;
+      let divisionDonutChart = null;
+      let cohortRadarChart = null;
+      let proportionDonutChart = null;
+      let eventSplineChart = null;
+      let ratioGroupedBarChart = null;
+
+      function cloneRecords(arr) {
+        return arr.map(item => ({
+          n: item.n,
+          k: item.k,
+          u: item.u,
+          r: Object.assign({}, item.r || {})
+        }));
+      }
+
+      // =========================================================================
+      // 3. CUSTOM CHART.JS PLUGINS (Safe Static Options — Zero Function Callbacks)
+      // =========================================================================
+      const horizontalCapsuleLabelsPlugin = {
+        id: 'horizontalCapsuleLabels',
+        afterDatasetsDraw(chart, args, pluginOptions) {
+          if (!pluginOptions || !pluginOptions.enabled) return;
+          const { ctx } = chart;
+          const colors = Array.isArray(pluginOptions.labelColors) ? pluginOptions.labelColors : [];
+          const defaultColor = pluginOptions.defaultColor || '#2b0409';
+          const suffix = pluginOptions.suffix || '';
+
+          ctx.save();
+          ctx.font = '700 10.5px "Poppins", sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+
+          chart.data.datasets.forEach((dataset, dsIdx) => {
+            const meta = chart.getDatasetMeta(dsIdx);
+            if (meta.hidden) return;
+            meta.data.forEach((barElement, idx) => {
+              const rawVal = dataset.data[idx];
+              if (rawVal === null || rawVal === undefined) return;
+              ctx.fillStyle = colors[idx] || defaultColor;
+              ctx.fillText(String(rawVal) + suffix, barElement.x + 7, barElement.y);
+            });
+          });
+          ctx.restore();
+        }
+      };
+
+      const verticalCapsuleLabelsPlugin = {
+        id: 'verticalCapsuleLabels',
+        afterDatasetsDraw(chart, args, pluginOptions) {
+          if (!pluginOptions || !pluginOptions.enabled) return;
+          const { ctx } = chart;
+          const dsColors = Array.isArray(pluginOptions.datasetColors) ? pluginOptions.datasetColors : [];
+          const defaultColor = pluginOptions.defaultColor || '#2b0409';
+          const suffix = pluginOptions.suffix || '';
+          const placedRects = [];
+
+          ctx.save();
+          ctx.font = '700 9.5px "Poppins", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+
+          chart.data.datasets.forEach((dataset, dsIdx) => {
+            const meta = chart.getDatasetMeta(dsIdx);
+            if (meta.hidden) return;
+            meta.data.forEach((barElement, idx) => {
+              const rawVal = dataset.data[idx];
+              if (rawVal === null || rawVal === undefined) return;
+              const labelStr = String(rawVal) + suffix;
+              const textW = ctx.measureText(labelStr).width;
+              const x = barElement.x;
+              let y = barElement.y - 4;
+
+              // Prevent overlapping labels when grouped bars are close on narrow screens
+              for (let p = 0; p < placedRects.length; p++) {
+                const prev = placedRects[p];
+                if (Math.abs(x - prev.x) < (textW + prev.w) * 0.55 && Math.abs(y - prev.y) < 11) {
+                  y = prev.y - 11;
+                }
+              }
+
+              placedRects.push({ x, y, w: textW });
+              ctx.fillStyle = dsColors[dsIdx] || defaultColor;
+              ctx.fillText(labelStr, x, y);
+            });
+          });
+          ctx.restore();
+        }
+      };
+
+      Chart.register(horizontalCapsuleLabelsPlugin, verticalCapsuleLabelsPlugin);
+
+      // =========================================================================
+      // 4. DATA COMPUTATION HELPERS
+      // =========================================================================
+      function isMobileViewport() {
+        return window.innerWidth < 640;
+      }
+
+      function formatChartName(fullName, isMobile) {
+        const clean = String(fullName || '').trim().replace(/\s+/g, ' ');
+        if (!clean) return '';
+        const parts = clean.split(' ');
+        if (isMobile) {
+          if (parts.length === 1) return parts[0];
+          const first = parts[0].length > 10 ? parts[0].slice(0, 9) + '.' : parts[0];
+          return first + ' ' + parts[1][0] + '.';
+        }
+        if (clean.length <= 20) return clean;
+        return parts.slice(0, 2).join(' ') + (parts[2] ? ' ' + parts[2][0] + '.' : '');
+      }
+
+      function getCohortLabel(cohort) {
+        if (cohort === 'DIGNITY') return 'DIGNITY (Direksi)';
+        if (cohort === 'Bidi25') return 'Mahasiswa Bisnis Digital 2025';
+        if (cohort === 'Bidi24') return 'Mahasiswa Bisnis Digital 2024';
+        return 'Semua Cohort';
+      }
+
+      function getRecordsForCohort(cohort) {
+        if (cohort === 'all') return liveRecords;
+        return liveRecords.filter(r => r.k === cohort);
+      }
+
+      function computeEventStats() {
+        const eventSet = new Set(BASE_EVENTS_ORDER);
+        liveRecords.forEach(person => {
+          Object.keys(person.r || {}).forEach(ev => eventSet.add(ev));
+        });
+        const allEvents = Array.from(eventSet);
+        const executedEvents = allEvents.filter(ev =>
+          liveRecords.some(person => person.r && person.r[ev])
+        );
+        return {
+          allEvents,
+          totalCount: allEvents.length,
+          executedCount: executedEvents.length
+        };
+      }
+
+      function computeCohortStats(cohort) {
+        const subset = getRecordsForCohort(cohort);
+        const totalPeople = subset.length;
+        let activePeople = 0;
+        let totalAssignments = 0;
+
+        const enriched = subset.map(p => {
+          const rolesObj = p.r || {};
+          const count = Object.keys(rolesObj).length;
+          if (count > 0) activePeople++;
+          totalAssignments += count;
+          return {
+            n: p.n,
+            k: p.k,
+            u: p.u,
+            r: rolesObj,
+            count
+          };
+        });
+
+        enriched.sort((a, b) => (b.count - a.count) || a.n.localeCompare(b.n));
+        const top10 = enriched.slice(0, 10);
+
+        const divCountsMap = {};
+        let top10Assignments = 0;
+        top10.forEach(p => {
+          Object.values(p.r).forEach(div => {
+            const cleanDiv = String(div || '').trim();
+            if (!cleanDiv) return;
+            divCountsMap[cleanDiv] = (divCountsMap[cleanDiv] || 0) + 1;
+            top10Assignments++;
+          });
+        });
+
+        const divisions = Object.entries(divCountsMap)
+          .map(([name, count]) => ({
+            name,
+            count,
+            pct: top10Assignments > 0 ? (count / top10Assignments) * 100 : 0
+          }))
+          .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name));
+
+        return {
+          totalPeople,
+          activePeople,
+          inactivePeople: Math.max(0, totalPeople - activePeople),
+          activePct: totalPeople > 0 ? (activePeople / totalPeople) * 100 : 0,
+          totalAssignments,
+          avgPerPerson: totalPeople > 0 ? totalAssignments / totalPeople : 0,
+          maxEvents: top10.length > 0 ? top10[0].count : 0,
+          top10,
+          divisions,
+          top10Assignments
+        };
+      }
+
+      function computeOverallGroupSummary() {
+        const groups = ['DIGNITY', 'Bidi25', 'Bidi24'];
+        const res = {};
+        groups.forEach(g => {
+          res[g] = computeCohortStats(g);
+        });
+        res.all = computeCohortStats('all');
+        return res;
+      }
+
+      function computeRadarProfiles() {
+        const groups = ['DIGNITY', 'Bidi25', 'Bidi24'];
+        const maxPossible = 8;
+        const result = {};
+
+        groups.forEach(g => {
+          const subset = getRecordsForCohort(g);
+          const n = subset.length || 1;
+          let active = 0;
+          let sumEvents = 0;
+          let maxEv = 0;
+          let consistent3 = 0;
+          let leadCount = 0;
+
+          subset.forEach(p => {
+            const vals = Object.values(p.r || {});
+            const c = vals.length;
+            if (c > 0) active++;
+            sumEvents += c;
+            if (c > maxEv) maxEv = c;
+            if (c >= 3) consistent3++;
+            if (vals.some(v => LEAD_ROLES.has(String(v).trim()))) leadCount++;
+          });
+
+          result[g] = [
+            Number(((active / n) * 100).toFixed(1)),
+            Number(Math.min(100, ((sumEvents / n) / maxPossible) * 100).toFixed(1)),
+            Number(Math.min(100, (maxEv / maxPossible) * 100).toFixed(1)),
+            Number(((consistent3 / n) * 100).toFixed(1)),
+            Number(((leadCount / n) * 100).toFixed(1))
+          ];
+        });
+        return result;
+      }
+
+      function computeEventSeries() {
+        const { allEvents } = computeEventStats();
+        const digSub = getRecordsForCohort('DIGNITY');
+        const b25Sub = getRecordsForCohort('Bidi25');
+        const b24Sub = getRecordsForCohort('Bidi24');
+
+        const digN = digSub.length || 1;
+        const b25N = b25Sub.length || 1;
+        const b24N = b24Sub.length || 1;
+
+        const labels = allEvents.map(ev => SHORT_LABEL_MAP[ev] || ev);
+        const digPct = [];
+        const b25Pct = [];
+        const b24Pct = [];
+        const digRaw = [];
+        const b25Raw = [];
+        const b24Raw = [];
+        const totalCounts = [];
+
+        allEvents.forEach(ev => {
+          const cD = digSub.filter(p => p.r && p.r[ev]).length;
+          const c25 = b25Sub.filter(p => p.r && p.r[ev]).length;
+          const c24 = b24Sub.filter(p => p.r && p.r[ev]).length;
+
+          digRaw.push(cD);
+          b25Raw.push(c25);
+          b24Raw.push(c24);
+          totalCounts.push(cD + c25 + c24);
+
+          digPct.push(Number(((cD / digN) * 100).toFixed(1)));
+          b25Pct.push(Number(((c25 / b25N) * 100).toFixed(1)));
+          b24Pct.push(Number(((c24 / b24N) * 100).toFixed(1)));
+        });
+
+        return {
+          fullEvents: allEvents,
+          labels,
+          digPct,
+          b25Pct,
+          b24Pct,
+          digRaw,
+          b25Raw,
+          b24Raw,
+          totalCounts,
+          digN: digSub.length,
+          b25N: b25Sub.length,
+          b24N: b24Sub.length
+        };
+      }
+
+      // =========================================================================
+      // 5. THEME PALETTE TOKENS FOR CHARTS
+      // =========================================================================
+      function getThemeChartTokens() {
+        if (currentTheme === 'dark') {
+          return {
+            textMain: '#ffffff',
+            textMuted: '#dec0c5',
+            gridLine: 'rgba(255, 255, 255, 0.12)',
+            bottomTextMain: '#ffffff',
+            bottomTextMuted: '#dec0c5',
+            bottomGridLine: 'rgba(255, 255, 255, 0.12)',
+            barPrimary: '#b8293d',
+            barSecondary: 'rgba(255, 255, 255, 0.24)',
+            barDimmed: 'rgba(255, 255, 255, 0.10)',
+            inactiveBar: 'rgba(255, 255, 255, 0.28)',
+            donutCutoutBorder: '#36050c'
+          };
+        }
+        if (currentTheme === 'hybrid') {
+          return {
+            textMain: '#2b0409',
+            textMuted: '#6e5d60',
+            gridLine: 'rgba(120, 6, 22, 0.08)',
+            bottomTextMain: '#ffffff',
+            bottomTextMuted: '#edd1d5',
+            bottomGridLine: 'rgba(255, 255, 255, 0.14)',
+            barPrimary: '#780616',
+            barSecondary: '#d6c5c8',
+            barDimmed: 'rgba(120, 6, 22, 0.14)',
+            inactiveBar: 'rgba(255, 255, 255, 0.30)',
+            donutCutoutBorder: '#ffffff'
+          };
+        }
+        return {
+          textMain: '#2b0409',
+          textMuted: '#6e5d60',
+          gridLine: 'rgba(120, 6, 22, 0.08)',
+          bottomTextMain: '#2b0409',
+          bottomTextMuted: '#6e5d60',
+          bottomGridLine: 'rgba(120, 6, 22, 0.08)',
+          barPrimary: '#780616',
+          barSecondary: '#d6c5c8',
+          barDimmed: 'rgba(120, 6, 22, 0.14)',
+          inactiveBar: '#d4d4d8',
+          donutCutoutBorder: '#ffffff'
+        };
+      }
+
+      // =========================================================================
+      // 6. RENDER ALL CARDS, CHARTS & DETAIL TABLE
+      // =========================================================================
+      function renderAll() {
+        const stats = computeCohortStats(activeCohort);
+        const allGroups = computeOverallGroupSummary();
+        const eventStats = computeEventStats();
+        const eventSeries = computeEventSeries();
+        const tokens = getThemeChartTokens();
+        const isMobile = isMobileViewport();
+
+        // Update Header & Filter Counts
+        document.getElementById('headerTotalBadge').textContent = `${allGroups.all.totalPeople} Orang`;
+        document.getElementById('headerEventBadge').textContent = `${eventStats.totalCount} Event`;
+        document.getElementById('mobileTotalBadge').textContent = `${allGroups.all.totalPeople} Orang`;
+        document.getElementById('mobileEventBadge').textContent = `${eventStats.totalCount} Event`;
+
+        document.getElementById('pillCohortAll').textContent = `Semua (${allGroups.all.totalPeople})`;
+        document.getElementById('pillCohortDignity').textContent = `DIGNITY (${allGroups.DIGNITY.totalPeople})`;
+        document.getElementById('pillCohortBidi25').textContent = `Bidi 2025 (${allGroups.Bidi25.totalPeople})`;
+        document.getElementById('pillCohortBidi24').textContent = `Bidi 2024 (${allGroups.Bidi24.totalPeople})`;
+
+        // 1) Hero Card Metrics
+        document.getElementById('heroActiveMain').textContent = `${stats.activePeople} / ${stats.totalPeople}`;
+        const ringPct = stats.activePct;
+        const circumference = 138.23;
+        const offset = circumference - (Math.min(100, Math.max(0, ringPct)) / 100) * circumference;
+        document.getElementById('heroRingCircle').setAttribute('stroke-dashoffset', offset.toFixed(2));
+        document.getElementById('heroRingText').textContent = `${ringPct.toFixed(1)}%`;
+
+        document.getElementById('heroUniqueEvents').textContent = `${eventStats.totalCount} Event`;
+        document.getElementById('heroExecutedEvents').textContent = `${eventStats.executedCount} Terlaksana`;
+        document.getElementById('heroTotalAssignments').textContent = `${stats.totalAssignments} Slot`;
+        document.getElementById('heroAvgBadge').innerHTML = `Rata-rata <span class="text-white font-semibold">${stats.avgPerPerson.toFixed(2)}</span>/org`;
+        document.getElementById('heroCohortTag').textContent = getCohortLabel(activeCohort);
+        document.getElementById('heroSparklineCaption').textContent = `${eventStats.totalCount} Kolom Event DIGTA`;
+
+        // 2) Cohort Participation Progress Card
+        document.getElementById('partTotalBadge').textContent = `${allGroups.all.activePeople} / ${allGroups.all.totalPeople}`;
+        document.getElementById('partDigSub').textContent = `${allGroups.DIGNITY.activePeople} / ${allGroups.DIGNITY.totalPeople} orang • ${allGroups.DIGNITY.totalAssignments} penugasan`;
+        document.getElementById('partDigPct').textContent = `${allGroups.DIGNITY.activePct.toFixed(1)}%`;
+        document.getElementById('partDigBar').style.width = `${allGroups.DIGNITY.activePct.toFixed(1)}%`;
+
+        document.getElementById('partB25Sub').textContent = `${allGroups.Bidi25.activePeople} / ${allGroups.Bidi25.totalPeople} mhs • ${allGroups.Bidi25.totalAssignments} penugasan`;
+        document.getElementById('partB25Pct').textContent = `${allGroups.Bidi25.activePct.toFixed(1)}%`;
+        document.getElementById('partB25Bar').style.width = `${allGroups.Bidi25.activePct.toFixed(1)}%`;
+
+        document.getElementById('partB24Sub').textContent = `${allGroups.Bidi24.activePeople} / ${allGroups.Bidi24.totalPeople} mhs • ${allGroups.Bidi24.totalAssignments} penugasan`;
+        document.getElementById('partB24Pct').textContent = `${allGroups.Bidi24.activePct.toFixed(1)}%`;
+        document.getElementById('partB24Bar').style.width = `${allGroups.Bidi24.activePct.toFixed(1)}%`;
+
+        // 3) Top 10 Card Metadata
+        document.getElementById('top10CardSubtitle').textContent = `${getCohortLabel(activeCohort)} (${stats.totalPeople}) • Klik batang kapsul untuk sorot rincian`;
+        document.getElementById('top10MaxBadge').textContent = `Maks: ${stats.maxEvents} Event`;
+        const btnClear = document.getElementById('btnClearBarSelect');
+        if (selectedPersonName) {
+          btnClear.classList.remove('hidden');
+        } else {
+          btnClear.classList.add('hidden');
+        }
+
+        // 4) Division Breakdown Card
+        document.getElementById('divCardSubtitle').textContent = `Distribusi peran dari ${stats.top10.length} orang teraktif (${getCohortLabel(activeCohort)})`;
+        document.getElementById('divCountChip').textContent = `${stats.divisions.length} Divisi`;
+        document.getElementById('divDonutCenterTotal').textContent = `${stats.top10Assignments}`;
+        renderDivisionList(stats.divisions);
+
+        // 5) Proportion Donut Card
+        const totalN = allGroups.all.totalPeople || 1;
+        const digAct = allGroups.DIGNITY.activePeople;
+        const b25Act = allGroups.Bidi25.activePeople;
+        const b24Act = allGroups.Bidi24.activePeople;
+        const zeroAll = allGroups.all.inactivePeople;
+        const activeAllPct = (allGroups.all.activePeople / totalN) * 100;
+
+        document.getElementById('propSubtitle').textContent = `Komposisi ${allGroups.all.totalPeople} orang terdata`;
+        document.getElementById('propTotalN').textContent = `N = ${allGroups.all.totalPeople}`;
+        document.getElementById('propCenterPct').textContent = `${activeAllPct.toFixed(1)}%`;
+        document.getElementById('propDigVal').innerHTML = `<strong style="color: var(--card-title);">${((digAct / totalN) * 100).toFixed(1)}%</strong> (${digAct})`;
+        document.getElementById('propB25Val').innerHTML = `<strong style="color: var(--card-title);">${((b25Act / totalN) * 100).toFixed(1)}%</strong> (${b25Act})`;
+        document.getElementById('propB24Val').innerHTML = `<strong style="color: var(--card-title);">${((b24Act / totalN) * 100).toFixed(1)}%</strong> (${b24Act})`;
+        document.getElementById('propZeroVal').innerHTML = `<strong style="color: var(--card-title);">${((zeroAll / totalN) * 100).toFixed(1)}%</strong> (${zeroAll})`;
+
+        // 6) Event Timeline Subtitle
+        document.getElementById('eventTimelineSubtitle').textContent =
+          `Persentase kehadiran 3 cohort di ${eventStats.totalCount} kolom event DIGTA 2026 (${eventStats.executedCount} terlaksana)`;
+
+        // 7) Render All 7 Charts
+        renderHeroSparkline(eventSeries);
+        renderTop10CapsuleChart(stats, tokens, isMobile);
+        renderDivisionDonutChart(stats, tokens);
+        renderCohortRadarChart(tokens, isMobile);
+        renderProportionDonutChart(digAct, b25Act, b24Act, zeroAll, tokens);
+        renderEventSplineChart(eventSeries, tokens, isMobile);
+        renderRatioGroupedBarChart(allGroups, tokens, isMobile);
+
+        // 8) Render Detail Table & Mobile Cards
+        renderDetailSection(stats, allGroups);
+      }
+
+      function renderDivisionList(divisions) {
+        const container = document.getElementById('divisionBreakdownList');
+        if (!divisions.length) {
+          container.innerHTML = `<div class="text-xs py-6 text-center" style="color: var(--card-muted);">Belum ada data divisi pada cohort ini.</div>`;
+          return;
+        }
+        const maxCount = divisions[0].count || 1;
+        container.innerHTML = divisions.map((d, idx) => {
+          const color = DIVISION_COLORS[idx % DIVISION_COLORS.length];
+          const barW = Math.max(8, (d.count / maxCount) * 100);
+          return `
+            <div class="group">
+              <div class="flex items-center justify-between gap-2 text-[11px] tabular-nums">
+                <span class="inline-flex items-center gap-1.5 font-semibold truncate" style="color: var(--card-title);" title="${escapeHtml(d.name)}">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background: ${color};"></span>
+                  <span class="truncate">${escapeHtml(d.name)}</span>
+                </span>
+                <span class="shrink-0 font-bold" style="color: var(--card-muted);">
+                  <strong style="color: var(--card-title);">${d.count}</strong> (${d.pct.toFixed(1)}%)
+                </span>
+              </div>
+              <div class="mt-1 w-full h-1.5 rounded-full overflow-hidden" style="background: var(--card-subtle-bg);">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${barW.toFixed(1)}%; background: ${color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderHeroSparkline(eventSeries) {
+        const ctx = document.getElementById('heroSparklineChart').getContext('2d');
+        if (heroSparklineChart) heroSparklineChart.destroy();
+
+        const grad = ctx.createLinearGradient(0, 0, 0, 72);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.36)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+
+        heroSparklineChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: eventSeries.labels,
+            datasets: [{
+              data: eventSeries.totalCounts,
+              borderColor: '#ffffff',
+              borderWidth: 2.2,
+              backgroundColor: grad,
+              fill: true,
+              tension: 0.42,
+              pointRadius: 2.5,
+              pointHoverRadius: 4.5,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#780616',
+              pointBorderWidth: 1.2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#2b0409',
+                titleColor: '#ffffff',
+                bodyColor: '#f8d7dc',
+                borderColor: 'rgba(255,255,255,0.25)',
+                borderWidth: 1,
+                padding: 8,
+                displayColors: false,
+                callbacks: {
+                  title: (items) => eventSeries.fullEvents[items[0].dataIndex] || items[0].label,
+                  label: (ctx) => `${ctx.parsed.y} panitia aktif`
+                }
+              }
+            },
+            scales: {
+              x: { display: false },
+              y: { display: false, beginAtZero: true }
+            }
+          }
+        });
+      }
+
+      function renderTop10CapsuleChart(stats, tokens, isMobile) {
+        const ctx = document.getElementById('top10CapsuleChart').getContext('2d');
+        if (top10CapsuleChart) top10CapsuleChart.destroy();
+
+        const top10 = stats.top10;
+        const labels = top10.map(p => formatChartName(p.n, isMobile));
+        const values = top10.map(p => p.count);
+        const maxVal = Math.max(8, (stats.maxEvents || 8) + 1);
+
+        const barColors = top10.map((p, idx) => {
+          if (selectedPersonName && p.n !== selectedPersonName) {
+            return tokens.barDimmed;
+          }
+          if (selectedPersonName && p.n === selectedPersonName) {
+            return '#a61c2e';
+          }
+          return idx < 3 ? tokens.barPrimary : tokens.barSecondary;
+        });
+
+        const labelColors = top10.map((p, idx) => {
+          if (selectedPersonName && p.n !== selectedPersonName) return tokens.textMuted;
+          return idx < 3 ? tokens.barPrimary : tokens.textMain;
+        });
+
+        top10CapsuleChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Jumlah Kepanitiaan',
+              data: values,
+              backgroundColor: barColors,
+              borderRadius: 999,
+              borderSkipped: false,
+              barThickness: isMobile ? 16 : 18
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: {
+              padding: { right: isMobile ? 36 : 46 }
+            },
+            onClick: (evt, elements) => {
+              if (!elements || !elements.length) return;
+              const idx = elements[0].index;
+              const person = top10[idx];
+              if (!person) return;
+              selectedPersonName = selectedPersonName === person.n ? null : person.n;
+              renderAll();
+              if (selectedPersonName) {
+                const section = document.getElementById('detailTableSection');
+                if (section) section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              horizontalCapsuleLabels: {
+                enabled: true,
+                labelColors,
+                defaultColor: tokens.textMain,
+                suffix: isMobile ? ' ev' : ' event'
+              },
+              tooltip: {
+                backgroundColor: '#2b0409',
+                titleColor: '#ffffff',
+                bodyColor: '#f8d7dc',
+                padding: 10,
+                displayColors: false,
+                callbacks: {
+                  title: (items) => {
+                    const p = top10[items[0].dataIndex];
+                    return p ? `${items[0].dataIndex + 1}. ${p.n}` : '';
+                  },
+                  label: (ctx) => {
+                    const p = top10[ctx.dataIndex];
+                    if (!p) return '';
+                    return [
+                      `Cohort: ${getCohortLabel(p.k)} (${p.u})`,
+                      `Total Kepanitiaan: ${p.count} event`
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                suggestedMax: maxVal,
+                grid: {
+                  color: tokens.gridLine,
+                  drawBorder: false
+                },
+                ticks: {
+                  stepSize: 2,
+                  color: tokens.textMuted,
+                  font: { family: 'Poppins', size: 10, weight: '600' }
+                }
+              },
+              y: {
+                grid: { display: false, drawBorder: false },
+                ticks: {
+                  color: tokens.textMain,
+                  font: { family: 'Poppins', size: isMobile ? 10 : 11, weight: '600' }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderDivisionDonutChart(stats, tokens) {
+        const ctx = document.getElementById('divisionDonutChart').getContext('2d');
+        if (divisionDonutChart) divisionDonutChart.destroy();
+
+        const divisions = stats.divisions;
+        const labels = divisions.length ? divisions.map(d => d.name) : ['Belum ada data'];
+        const dataVals = divisions.length ? divisions.map(d => d.count) : [1];
+        const bgColors = divisions.length
+          ? divisions.map((_, i) => DIVISION_COLORS[i % DIVISION_COLORS.length])
+          : ['#d4d4d8'];
+
+        divisionDonutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels,
+            datasets: [{
+              data: dataVals,
+              backgroundColor: bgColors,
+              borderColor: tokens.donutCutoutBorder,
+              borderWidth: 2,
+              hoverOffset: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                enabled: divisions.length > 0,
+                backgroundColor: '#2b0409',
+                titleColor: '#ffffff',
+                bodyColor: '#f8d7dc',
+                padding: 9,
+                callbacks: {
+                  label: (ctx) => {
+                    const div = divisions[ctx.dataIndex];
+                    if (!div) return '';
+                    return ` ${div.count} penugasan (${div.pct.toFixed(1)}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderCohortRadarChart(tokens, isMobile) {
+        const ctx = document.getElementById('cohortRadarChart').getContext('2d');
+        if (cohortRadarChart) cohortRadarChart.destroy();
+
+        const profiles = computeRadarProfiles();
+        const radarLabels = isMobile
+          ? ['Partisipasi', 'Rata-rata', 'Puncak', 'Konsisten', 'Peran Inti']
+          : ['Partisipasi (%)', 'Rata-rata', 'Puncak Event', 'Konsisten (>=3)', 'Peran Inti'];
+
+        cohortRadarChart = new Chart(ctx, {
+          type: 'radar',
+          data: {
+            labels: radarLabels,
+            datasets: [
+              {
+                label: 'DIGNITY',
+                data: profiles.DIGNITY,
+                borderColor: '#780616',
+                backgroundColor: 'rgba(120, 6, 22, 0.22)',
+                borderWidth: 2,
+                pointRadius: 2.5,
+                pointBackgroundColor: '#780616'
+              },
+              {
+                label: "Bidi '25",
+                data: profiles.Bidi25,
+                borderColor: '#c93649',
+                backgroundColor: 'rgba(201, 54, 73, 0.16)',
+                borderWidth: 2,
+                pointRadius: 2.5,
+                pointBackgroundColor: '#c93649'
+              },
+              {
+                label: "Bidi '24",
+                data: profiles.Bidi24,
+                borderColor: '#71717a',
+                backgroundColor: 'rgba(113, 113, 122, 0.14)',
+                borderWidth: 1.8,
+                pointRadius: 2,
+                pointBackgroundColor: '#71717a'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: {
+              padding: { left: 6, right: 6, top: 4, bottom: 4 }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#2b0409',
+                titleColor: '#ffffff',
+                bodyColor: '#f8d7dc',
+                padding: 9,
+                callbacks: {
+                  label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.r}%`
+                }
+              }
+            },
+            scales: {
+              r: {
+                min: 0,
+                max: 100,
+                ticks: {
+                  display: false,
+                  stepSize: 25
+                },
+                grid: {
+                  color: tokens.gridLine
+                },
+                angleLines: {
+                  color: tokens.gridLine
+                },
+                pointLabels: {
+                  color: tokens.textMain,
+                  font: { family: 'Poppins', size: isMobile ? 9.5 : 10, weight: '600' }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderProportionDonutChart(digAct, b25Act, b24Act, zeroAll, tokens) {
+        const ctx = document.getElementById('proportionDonutChart').getContext('2d');
+        if (proportionDonutChart) proportionDonutChart.destroy();
+
+        proportionDonutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['DIGNITY Aktif', 'Bidi 2025 Aktif', 'Bidi 2024 Aktif', 'Belum Ikut'],
+            datasets: [{
+              data: [digAct, b25Act, b24Act, zeroAll],
+              backgroundColor: ['#780616', '#b8293d', '#e06c7b', '#a1a1aa'],
+              borderColor: tokens.donutCutoutBorder,
+              borderWidth: 2,
+              hoverOffset: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#2b0409',
+                titleColor: '#ffffff',
+                bodyColor: '#f8d7dc',
+                padding: 8,
+                callbacks: {
+                  label: (ctx) => {
+                    const total = digAct + b25Act + b24Act + zeroAll || 1;
+                    const pct = ((ctx.parsed / total) * 100).toFixed(1);
+                    return ` ${ctx.label}: ${ctx.parsed} orang (${pct}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderEventSplineChart(eventSeries, tokens, isMobile) {
+        const ctx = document.getElementById('eventSplineChart').getContext('2d');
+        if (eventSplineChart) eventSplineChart.destroy();
+
+        const digBorder = currentTheme === 'hybrid' ? '#ffffff' : (currentTheme === 'dark' ? '#fda4af' : '#780616');
+        const digFill = currentTheme === 'hybrid'
+          ? 'rgba(255, 255, 255, 0.16)'
+          : (currentTheme === 'dark' ? 'rgba(253, 164, 175, 0.16)' : 'rgba(120, 6, 22, 0.12)');
+
+        const b25Border = currentTheme === 'hybrid' ? '#fda4af' : '#c93649';
+        const b25Fill = currentTheme === 'hybrid' ? 'rgba(253, 164, 175, 0.12)' : 'rgba(201, 54, 73, 0.10)';
+
+        const b24Border = currentTheme === 'hybrid' ? '#d4d4d8' : '#71717a';
+
+        eventSplineChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: eventSeries.labels,
+            datasets: [
+              {
+                label: 'DIGNITY (Direksi)',
+                data: eventSeries.digPct,
+                hidden: !seriesVisibility[0],
+                borderColor: digBorder,
+                backgroundColor: digFill,
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.38,
+                pointRadius: isMobile ? 2.5 : 3.2,
+                pointHoverRadius: 5,
+                pointBackgroundColor: digBorder
+              },
+              {
+                label: 'Bisnis Digital 2025',
+                data: eventSeries.b25Pct,
+                hidden: !seriesVisibility[1],
+                borderColor: b25Border,
+                backgroundColor: b25Fill,
+                borderWidth: 2.2,
+                fill: true,
+                tension: 0.38,
+                pointRadius: isMobile ? 2.2 : 3,
+                pointHoverRadius: 5,
+                pointBackgroundColor: b25Border
+              },
+              {
+                label: 'Bisnis Digital 2024',
+                data: eventSeries.b24Pct,
+                hidden: !seriesVisibility[2],
+                borderColor: b24Border,
+                backgroundColor: 'rgba(113, 113, 122, 0.08)',
+                borderWidth: 2,
+                borderDash: [4, 3],
+                fill: false,
+                tension: 0.38,
+                pointRadius: isMobile ? 2 : 2.8,
+                pointHoverRadius: 4.5,
+                pointBackgroundColor: b24Border
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+              mode: 'index',
+              intersect: false
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#2b0409',
+                titleColor: '#ffffff',
+                bodyColor: '#f8d7dc',
+                padding: 10,
+                callbacks: {
+                  title: (items) => eventSeries.fullEvents[items[0].dataIndex] || items[0].label,
+                  label: (ctx) => {
+                    const idx = ctx.dataIndex;
+                    if (ctx.datasetIndex === 0) {
+                      return ` DIGNITY: ${ctx.parsed.y}% (${eventSeries.digRaw[idx]}/${eventSeries.digN})`;
+                    }
+                    if (ctx.datasetIndex === 1) {
+                      return ` Bidi 2025: ${ctx.parsed.y}% (${eventSeries.b25Raw[idx]}/${eventSeries.b25N})`;
+                    }
+                    return ` Bidi 2024: ${ctx.parsed.y}% (${eventSeries.b24Raw[idx]}/${eventSeries.b24N})`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false, drawBorder: false },
+                ticks: {
+                  color: tokens.bottomTextMuted,
+                  maxRotation: 48,
+                  minRotation: 40,
+                  autoSkip: false,
+                  font: { family: 'Poppins', size: isMobile ? 8.5 : 9.5, weight: '600' }
+                }
+              },
+              y: {
+                beginAtZero: true,
+                max: 100,
+                grid: {
+                  color: tokens.bottomGridLine,
+                  drawBorder: false
+                },
+                ticks: {
+                  stepSize: 25,
+                  color: tokens.bottomTextMuted,
+                  font: { family: 'Poppins', size: 10, weight: '600' },
+                  callback: (val) => val + '%'
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderRatioGroupedBarChart(allGroups, tokens, isMobile) {
+        const ctx = document.getElementById('ratioGroupedBarChart').getContext('2d');
+        if (ratioGroupedBarChart) ratioGroupedBarChart.destroy();
+
+        const labels = isMobile
+          ? ['DIGNITY', 'Bidi 2025', 'Bidi 2024', 'Semua']
+          : ['DIGNITY (56)', 'Bidi 2025 (61)', 'Bidi 2024 (85)', 'Semua (202)'];
+
+        const groupOrder = [allGroups.DIGNITY, allGroups.Bidi25, allGroups.Bidi24, allGroups.all];
+        const ikutVals = groupOrder.map(g => Number(g.activePct.toFixed(1)));
+        const tidakVals = groupOrder.map(g => Number((100 - g.activePct).toFixed(1)));
+
+        const activeColor = currentTheme === 'hybrid' ? '#ffffff' : (currentTheme === 'dark' ? '#b8293d' : '#780616');
+        const inactiveColor = tokens.inactiveBar;
+
+        ratioGroupedBarChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Ikut',
+                data: ikutVals,
+                backgroundColor: activeColor,
+                borderRadius: 999,
+                borderSkipped: false,
+                barPercentage: 0.72,
+                categoryPercentage: 0.68
+              },
+              {
+                label: 'Tidak Ikut',
+                data: tidakVals,
+                backgroundColor: inactiveColor,
+                borderRadius: 999,
+                borderSkipped: false,
+                barPercentage: 0.72,
+                categoryPercentage: 0.68
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: {
+              padding: { top: 22 }
+            },
+            plugins: {
+              legend: { display: false },
+              verticalCapsuleLabels: {
+                enabled: true,
+                datasetColors: [activeColor, tokens.bottomTextMuted],
+                defaultColor: tokens.bottomTextMain,
+                suffix: '%'
+              },
+              tooltip: {
+                backgroundColor: '#2b0409',
+                titleColor: '#ffffff',
+                bodyColor: '#f8d7dc',
+                padding: 9,
+                callbacks: {
+                  label: (ctx) => {
+                    const g = groupOrder[ctx.dataIndex];
+                    if (ctx.datasetIndex === 0) {
+                      return ` Ikut: ${ctx.parsed.y}% (${g.activePeople}/${g.totalPeople} orang)`;
+                    }
+                    return ` Tidak Ikut: ${ctx.parsed.y}% (${g.inactivePeople}/${g.totalPeople} orang)`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false, drawBorder: false },
+                ticks: {
+                  color: tokens.bottomTextMain,
+                  font: { family: 'Poppins', size: isMobile ? 9.5 : 10.5, weight: '600' }
+                }
+              },
+              y: {
+                beginAtZero: true,
+                max: 112,
+                grid: {
+                  color: tokens.bottomGridLine,
+                  drawBorder: false
+                },
+                ticks: {
+                  stepSize: 25,
+                  color: tokens.bottomTextMuted,
+                  font: { family: 'Poppins', size: 10, weight: '600' },
+                  callback: (val) => (val <= 100 ? val + '%' : '')
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderDetailSection(stats, allGroups) {
+        document.getElementById('tableCohortPill').textContent = `${getCohortLabel(activeCohort)} (${stats.totalPeople})`;
+
+        const q = searchQuery.trim().toLowerCase();
+        const filteredTop10 = stats.top10
+          .map((person, idx) => Object.assign({ rank: idx + 1 }, person))
+          .filter(p => {
+            if (!q) return true;
+            const inName = p.n.toLowerCase().includes(q);
+            const inUnit = p.u.toLowerCase().includes(q) || getCohortLabel(p.k).toLowerCase().includes(q);
+            const inRoles = Object.entries(p.r).some(([ev, div]) =>
+              ev.toLowerCase().includes(q) || String(div).toLowerCase().includes(q)
+            );
+            return inName || inUnit || inRoles;
+          });
+
+        const tbody = document.getElementById('top10TableBody');
+        const mobileContainer = document.getElementById('top10MobileCards');
+
+        if (!filteredTop10.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-8 text-center text-xs" style="color: var(--card-muted);">
+                Tidak ada anggota Top 10 yang cocok dengan pencarian "<strong>${escapeHtml(searchQuery)}</strong>".
+              </td>
+            </tr>`;
+          mobileContainer.innerHTML = `
+            <div class="p-6 rounded-2xl border text-center text-xs" style="background: var(--card-subtle-bg); border-color: var(--card-divider); color: var(--card-muted);">
+              Tidak ada anggota Top 10 yang cocok dengan pencarian "<strong>${escapeHtml(searchQuery)}</strong>".
+            </div>`;
+        } else {
+          // Desktop Table Rows
+          tbody.innerHTML = filteredTop10.map(p => {
+            const isSelected = selectedPersonName === p.n;
+            const rankBadgeClass = p.rank <= 3
+              ? 'bg-[#780616] text-white border border-white/25 shadow-sm'
+              : 'border';
+            const rankBadgeStyle = p.rank <= 3
+              ? ''
+              : `background: var(--card-subtle-bg); border-color: var(--card-divider); color: var(--card-title);`;
+
+            const eventBadgesHtml = Object.entries(p.r).map(([ev, div]) => `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-medium border" style="background: var(--card-subtle-bg); border-color: var(--card-divider); color: var(--card-title);">
+                <strong class="font-bold" style="color: var(--brand-accent);">${escapeHtml(ev)}:</strong>
+                <span>${escapeHtml(div)}</span>
+              </span>
+            `).join('');
+
+            return `
+              <tr class="${isSelected ? 'row-highlight' : ''} transition-colors" style="${isSelected ? 'background: rgba(120, 6, 22, 0.10);' : ''}">
+                <td class="py-3.5 pl-5 pr-3 align-top">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold tabular-nums ${rankBadgeClass}" style="${rankBadgeStyle}">
+                    #${p.rank}
+                  </span>
+                </td>
+                <td class="py-3.5 px-3 align-top">
+                  <div class="font-bold text-xs leading-snug" style="color: var(--card-title);">${escapeHtml(p.n)}</div>
+                </td>
+                <td class="py-3.5 px-3 align-top">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#780616]/10" style="color: var(--brand-accent);">
+                    ${escapeHtml(getCohortLabel(p.k))}
+                  </span>
+                  <div class="text-[11px] mt-0.5 leading-snug" style="color: var(--card-muted);">${escapeHtml(p.u)}</div>
+                </td>
+                <td class="py-3.5 px-3 text-center align-top">
+                  <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#780616] text-white tabular-nums">
+                    ${p.count} Event
+                  </span>
+                </td>
+                <td class="py-3.5 pl-3 pr-5 align-top">
+                  <div class="flex flex-wrap gap-1.5">${eventBadgesHtml}</div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          // Mobile Cards (< md)
+          mobileContainer.innerHTML = filteredTop10.map(p => {
+            const isSelected = selectedPersonName === p.n;
+            const rankClass = p.rank <= 3
+              ? 'bg-[#780616] text-white'
+              : 'border';
+            const rankStyle = p.rank <= 3
+              ? ''
+              : `background: var(--card-bg); border-color: var(--card-divider); color: var(--card-title);`;
+
+            const mobileBadges = Object.entries(p.r).map(([ev, div]) => `
+              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] border leading-tight" style="background: var(--card-bg); border-color: var(--card-divider); color: var(--card-title);">
+                <strong class="font-bold" style="color: var(--brand-accent);">${escapeHtml(ev)}:</strong>
+                <span>${escapeHtml(div)}</span>
+              </span>
+            `).join('');
+
+            return `
+              <article class="p-3.5 rounded-2xl border space-y-2.5 ${isSelected ? 'row-highlight ring-2 ring-[#780616]' : ''}" style="background: var(--card-subtle-bg); border-color: var(--card-divider);">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-start gap-2.5 min-w-0">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-extrabold shrink-0 tabular-nums ${rankClass}" style="${rankStyle}">
+                      #${p.rank}
+                    </span>
+                    <div class="min-w-0">
+                      <h3 class="text-xs font-bold leading-snug break-words" style="color: var(--card-title);">${escapeHtml(p.n)}</h3>
+                      <p class="text-[10.5px] leading-snug mt-0.5" style="color: var(--card-muted);">
+                        <span class="font-bold" style="color: var(--brand-accent);">${escapeHtml(getCohortLabel(p.k))}</span> &bull; ${escapeHtml(p.u)}
+                      </p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold bg-[#780616] text-white shrink-0 tabular-nums">
+                    ${p.count} Event
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1 border-t" style="border-color: var(--card-divider);">
+                  ${mobileBadges}
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        document.getElementById('tableFooterCount').textContent =
+          `Menampilkan ${filteredTop10.length} dari ${stats.top10.length} orang teraktif`;
+        document.getElementById('tableFooterMeta').textContent =
+          `DIGTA 2026 Event Archive • ${allGroups.all.totalPeople} Orang (${allGroups.DIGNITY.totalPeople} Direksi DIGNITY, ${allGroups.Bidi25.totalPeople} Bidi 2025, ${allGroups.Bidi24.totalPeople} Bidi 2024)`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // =========================================================================
+      // 7. REALTIME GOOGLE SHEETS SYNC (JSONP GVIZ PARSER)
+      // =========================================================================
+      function extractSheetId(rawInput) {
+        const val = String(rawInput || '').trim();
+        if (!val) return '';
+        const match = val.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        if (match && match[1]) return match[1];
+        return val;
+      }
+
+      function fetchGvizSheetJsonp(sheetId, sheetName) {
+        return new Promise((resolve, reject) => {
+          const cbName = 'gvizCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+          const script = document.createElement('script');
+          let settled = false;
+
+          const cleanup = () => {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try {
+              delete window[cbName];
+            } catch (_) {
+              window[cbName] = undefined;
+            }
+          };
+
+          const timeoutId = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            reject(new Error(`Timeout saat memuat tab "${sheetName}"`));
+          }, 12000);
+
+          window[cbName] = function (response) {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeoutId);
+            cleanup();
+            if (!response || response.status === 'error' || !response.table) {
+              reject(new Error(`Tab "${sheetName}" tidak dapat diakses atau belum publik`));
+              return;
+            }
+            resolve(response.table);
+          };
+
+          const encodedSheet = encodeURIComponent(sheetName);
+          const tqx = encodeURIComponent(`out:json;responseHandler:${cbName}`);
+          script.src = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?sheet=${encodedSheet}&tqx=${tqx}&_=${Date.now()}`;
+          script.onerror = function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeoutId);
+            cleanup();
+            reject(new Error(`Gagal terhubung ke Google Sheets untuk tab "${sheetName}"`));
+          };
+
+          document.head.appendChild(script);
+        });
+      }
+
+      function gvizTableToMatrix(table) {
+        const cols = (table.cols || []).map(c => (c && c.label ? String(c.label).trim() : ''));
+        const rows = (table.rows || []).map(r =>
+          (r.c || []).map(cell => {
+            if (!cell || cell.v === null || cell.v === undefined) return '';
+            if (cell.f !== undefined && cell.f !== null && typeof cell.v === 'number') {
+              return String(cell.v);
+            }
+            return String(cell.v).trim();
+          })
+        );
+        return { cols, rows };
+      }
+
+      function normalizeEventHeaderLabel(rawLabel) {
+        let lbl = String(rawLabel || '').replace(/\s+/g, ' ').trim();
+        if (!lbl) return '';
+        if (/^KEPANITIAAN\s+/i.test(lbl)) {
+          lbl = lbl.replace(/^KEPANITIAAN\s+/i, '').trim();
+        }
+        return lbl;
+      }
+
+      function resolveTableHeaders(cols, rows) {
+        const cleanedCols = cols.map(normalizeEventHeaderLabel);
+        const hasEventCols = cleanedCols.some((c, i) => i >= 2 && c && !['TOTAL', 'TOTAL KEPANITIAAN', 'JUMLAH'].includes(c.toUpperCase()));
+        if (hasEventCols) {
+          return { headers: cleanedCols, startRowIdx: 0 };
+        }
+        for (let r = 0; r < Math.min(rows.length, 5); r++) {
+          const candidate = rows[r].map(normalizeEventHeaderLabel);
+          const foundEvent = candidate.some((c, i) => i >= 2 && c && !['TOTAL', 'TOTAL KEPANITIAAN', 'JUMLAH'].includes(c.toUpperCase()));
+          if (foundEvent) {
+            return { headers: candidate, startRowIdx: r + 1 };
+          }
+        }
+        return { headers: cleanedCols, startRowIdx: 0 };
+      }
+
+      const DIREKSI_SECTION_HEADERS = new Set([
+        'SECRETARIAT',
+        'STRATEGY & SUCCESSION DEVELOPMENT',
+        'INTERNAL AFFAIRS',
+        'EXTERNAL AFFAIRS',
+        'CAREER ADVANCEMENT & INNOVATION',
+        'CREATIVE ECONOMY',
+        'PEOPLE & ORGANIZATION CULTURE',
+        'CREATIVE MEDIA & INFORMATION'
+      ]);
+
+      function isSummaryStopLabel(lowText) {
+        if (!lowText) return false;
+        const stopPrefixes = ['total', 'jumlah', 'grand total', 'subtotal'];
+        return stopPrefixes.some(kw => lowText === kw || lowText.startsWith(kw));
+      }
+
+      function hasMetadataKeyword(lowText) {
+        if (!lowText) return false;
+        const metaKeywords = ['total', 'jumlah', 'rata-rata', 'persentase', 'keterangan', 'acara dignity'];
+        return metaKeywords.some(kw => lowText.includes(kw));
+      }
+
+      function extractEventIndices(headers) {
+        const ignoreCols = new Set([
+          '',
+          'NO',
+          'NAMA',
+          'TOTAL',
+          'TOTAL KEPANITIAAN',
+          'JUMLAH',
+          'KEPANITIAAN',
+          'PERSENTASE',
+          'KETERANGAN'
+        ]);
+        const eventIndices = [];
+        headers.forEach((lbl, idx) => {
+          const upper = lbl.toUpperCase();
+          if (idx >= 2 && lbl && !ignoreCols.has(upper) && !upper.startsWith('TOTAL')) {
+            eventIndices.push({ idx, eventName: lbl });
+          }
+        });
+        return eventIndices;
+      }
+
+      function parseDireksiMatrix(matrix) {
+        const { cols, rows } = matrix;
+        const { headers, startRowIdx } = resolveTableHeaders(cols, rows);
+        const eventIndices = extractEventIndices(headers);
+
+        const parsed = [];
+        let currentDept = 'DIREKSI';
+        for (let i = startRowIdx; i < rows.length; i++) {
+          const row = rows[i];
+          const colA = (row[0] || '').trim();
+          const colB = (row[1] || '').trim();
+          const lowA = colA.toLowerCase();
+          const lowB = colB.toLowerCase();
+
+          // Stop immediately once bottom summary section ("Total", "Jumlah", etc.) begins
+          if (isSummaryStopLabel(lowA) || isSummaryStopLabel(lowB)) {
+            break;
+          }
+
+          // Detect department section headers (including merged A+B cells)
+          const upperA = colA.toUpperCase();
+          const upperB = colB.toUpperCase();
+          const isNumericColA = /^\d+$/.test(colA);
+          if (
+            (colA && !isNumericColA && (!colB || upperA === upperB || DIREKSI_SECTION_HEADERS.has(upperA))) ||
+            (!colA && colB && DIREKSI_SECTION_HEADERS.has(upperB))
+          ) {
+            currentDept = (colA || colB).replace(/\s+/g, ' ').trim();
+            continue;
+          }
+
+          // Skip empty, table header, purely numeric, or metadata rows
+          if (
+            !colB ||
+            lowB === 'nama' ||
+            upperB === currentDept.toUpperCase() ||
+            /^\d+$/.test(colB) ||
+            hasMetadataKeyword(lowA) ||
+            hasMetadataKeyword(lowB)
+          ) {
+            continue;
+          }
+
+          const hasValidName = /[a-zA-Z]/.test(colB) && !DIREKSI_SECTION_HEADERS.has(upperB);
+          if (!isNumericColA && (colA !== '' || !hasValidName)) {
+            continue;
+          }
+          if (!hasValidName) {
+            continue;
+          }
+
+          const roles = {};
+          eventIndices.forEach(({ idx, eventName }) => {
+            const val = (row[idx] || '').trim();
+            if (val && val !== '-' && val !== '0') {
+              roles[eventName] = val;
+            }
+          });
+          parsed.push({
+            n: colB.replace(/\s+/g, ' '),
+            k: 'DIGNITY',
+            u: currentDept,
+            r: roles
+          });
+        }
+        return parsed;
+      }
+
+      function parseBidiMatrix(matrix, cohortKey, unitLabel) {
+        const { cols, rows } = matrix;
+        const { headers, startRowIdx } = resolveTableHeaders(cols, rows);
+        const eventIndices = extractEventIndices(headers);
+
+        const parsed = [];
+        for (let i = startRowIdx; i < rows.length; i++) {
+          const row = rows[i];
+          const colA = (row[0] || '').trim();
+          const colB = (row[1] || '').trim();
+          const lowA = colA.toLowerCase();
+          const lowB = colB.toLowerCase();
+
+          // Stop immediately once bottom summary rows begin
+          if (isSummaryStopLabel(lowA) || isSummaryStopLabel(lowB)) {
+            break;
+          }
+
+          // Skip category banners, header rows, empty names, purely numeric names, or metadata rows
+          if (
+            !colB ||
+            lowB === 'nama' ||
+            /^\d+$/.test(colB) ||
+            lowA.startsWith('mahasiswa bisnis digital') ||
+            lowB.startsWith('mahasiswa bisnis digital') ||
+            hasMetadataKeyword(lowA) ||
+            hasMetadataKeyword(lowB) ||
+            !/[a-zA-Z]/.test(colB)
+          ) {
+            continue;
+          }
+
+          const roles = {};
+          eventIndices.forEach(({ idx, eventName }) => {
+            const val = (row[idx] || '').trim();
+            if (val && val !== '-' && val !== '0') {
+              roles[eventName] = val;
+            }
+          });
+          parsed.push({
+            n: colB.replace(/\s+/g, ' '),
+            k: cohortKey,
+            u: unitLabel,
+            r: roles
+          });
+        }
+        return parsed;
+      }
+
+      function parseDireksiTable(table) {
+        return parseDireksiMatrix(gvizTableToMatrix(table));
+      }
+
+      function parseMahasiswaTable(table, cohortKey, unitLabel) {
+        return parseBidiMatrix(gvizTableToMatrix(table), cohortKey, unitLabel);
+      }
+
+      function updateSyncBadgeUI() {
+        const dots = [
+          document.getElementById('syncStatusDot'),
+          document.getElementById('syncDotMobile'),
+          document.getElementById('syncDotTablet')
+        ];
+        const desktopText = document.getElementById('syncStatusText');
+        const mobileText = document.getElementById('syncTextMobile');
+        const tabletText = document.getElementById('syncTextTablet');
+
+        if (isSyncingNow) {
+          dots.forEach(d => {
+            if (d) d.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0';
+          });
+          if (desktopText) desktopText.textContent = 'Menyinkronkan...';
+          if (mobileText) mobileText.textContent = 'Sync...';
+          if (tabletText) tabletText.textContent = 'Sync...';
+          return;
+        }
+
+        if (isLiveSynced && lastSyncTime) {
+          const timeStr = lastSyncTime.toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+          dots.forEach(d => {
+            if (d) d.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0';
+          });
+          if (desktopText) desktopText.textContent = `Live • ${timeStr}`;
+          if (mobileText) mobileText.textContent = `Live`;
+          if (tabletText) tabletText.textContent = `Live • ${timeStr.slice(0, 5)}`;
+        } else {
+          dots.forEach(d => {
+            if (d) d.className = 'w-2 h-2 rounded-full bg-[#a61c2e] shrink-0';
+          });
+          if (desktopText) desktopText.textContent = 'Snapshot Lokal';
+          if (mobileText) mobileText.textContent = 'Sync';
+          if (tabletText) tabletText.textContent = 'Snapshot';
+        }
+      }
+
+      function showSyncFeedback(type, message) {
+        const box = document.getElementById('syncFeedbackBox');
+        if (!box) return;
+        box.classList.remove('hidden');
+        if (type === 'success') {
+          box.className = 'p-3 rounded-xl text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30';
+        } else if (type === 'error') {
+          box.className = 'p-3 rounded-xl text-[11px] font-semibold bg-rose-500/15 text-rose-700 border border-rose-500/30';
+        } else {
+          box.className = 'p-3 rounded-xl text-[11px] font-semibold bg-amber-500/15 text-amber-700 border border-amber-500/30';
+        }
+        box.textContent = message;
+      }
+
+      async function performLiveSync(silentOnError) {
+        const id = extractSheetId(syncConfig.sheetId);
+        if (!id) return false;
+
+        isSyncingNow = true;
+        updateSyncBadgeUI();
+        const icon = document.getElementById('quickSyncIcon');
+        if (icon) icon.classList.add('animate-spin');
+
+        try {
+          const [tDir, tB25, tB24] = await Promise.all([
+            fetchGvizSheetJsonp(id, syncConfig.tabDireksi || 'Direksi'),
+            fetchGvizSheetJsonp(id, syncConfig.tabBidi25 || 'Bisnis Digital 2025'),
+            fetchGvizSheetJsonp(id, syncConfig.tabBidi24 || 'Bisnis Digital 2024')
+          ]);
+
+          const dirRecords = parseDireksiTable(tDir);
+          const b25Records = parseMahasiswaTable(tB25, 'Bidi25', 'Bisnis Digital 2025');
+          const b24Records = parseMahasiswaTable(tB24, 'Bidi24', 'Bisnis Digital 2024');
+
+          const combined = [...dirRecords, ...b25Records, ...b24Records];
+          if (combined.length < 10) {
+            throw new Error('Data terbaca terlalu sedikit. Pastikan nama tab sesuai (Direksi, Bisnis Digital 2025, Bisnis Digital 2024).');
+          }
+
+          liveRecords = combined;
+          isLiveSynced = true;
+          lastSyncTime = new Date();
+
+          try {
+            localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(liveRecords));
+            localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(syncConfig));
+          } catch (_) {}
+
+          renderAll();
+          showSyncFeedback(
+            'success',
+            `Berhasil tersinkronisasi! Total ${combined.length} orang dimuat (${dirRecords.length} Direksi, ${b25Records.length} Bidi 2025, ${b24Records.length} Bidi 2024).`
+          );
+          return true;
+        } catch (err) {
+          if (!silentOnError) {
+            showSyncFeedback(
+              'error',
+              `${err.message || 'Gagal sinkronisasi'}. Pastikan akses Google Sheets sudah diatur ke "Anyone with the link → Viewer".`
+            );
+          }
+          return false;
+        } finally {
+          isSyncingNow = false;
+          if (icon) icon.classList.remove('animate-spin');
+          updateSyncBadgeUI();
+        }
+      }
+
+      function scheduleAutoSync() {
+        if (syncTimerId) {
+          clearInterval(syncTimerId);
+          syncTimerId = null;
+        }
+        const ms = Number(syncConfig.intervalMs) || 0;
+        if (ms > 0 && extractSheetId(syncConfig.sheetId)) {
+          syncTimerId = setInterval(() => {
+            performLiveSync(true);
+          }, ms);
+        }
+      }
+
+      function initSyncState() {
+        const params = new URLSearchParams(window.location.search);
+        const urlSheetId = params.get('sheetId');
+
+        try {
+          const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || 'null');
+          if (savedCfg && savedCfg.sheetId) {
+            syncConfig = Object.assign(syncConfig, savedCfg);
+          }
+        } catch (_) {}
+
+        if (urlSheetId) {
+          syncConfig.sheetId = extractSheetId(urlSheetId);
+          if (params.get('tabDireksi')) syncConfig.tabDireksi = params.get('tabDireksi');
+          if (params.get('tabBidi25')) syncConfig.tabBidi25 = params.get('tabBidi25');
+          if (params.get('tabBidi24')) syncConfig.tabBidi24 = params.get('tabBidi24');
+        }
+
+        document.getElementById('gsheetUrlInput').value = syncConfig.sheetId
+          ? `https://docs.google.com/spreadsheets/d/${syncConfig.sheetId}/edit`
+          : '';
+        document.getElementById('tabDireksiInput').value = syncConfig.tabDireksi;
+        document.getElementById('tabBidi25Input').value = syncConfig.tabBidi25;
+        document.getElementById('tabBidi24Input').value = syncConfig.tabBidi24;
+        document.getElementById('autoSyncSelect').value = String(syncConfig.intervalMs);
+
+        updateSyncBadgeUI();
+        scheduleAutoSync();
+        performLiveSync(true);
+      }
+
+      // =========================================================================
+      // 8. EVENT LISTENERS & INTERACTIONS
+      // =========================================================================
+      function setTheme(themeName) {
+        currentTheme = themeName;
+        document.documentElement.setAttribute('data-theme', themeName);
+        document.querySelectorAll('.theme-switcher-btn').forEach(btn => {
+          if (btn.getAttribute('data-theme-btn') === themeName) {
+            btn.classList.add('theme-btn-active');
+            btn.style.color = '';
+          } else {
+            btn.classList.remove('theme-btn-active');
+            btn.style.color = 'var(--pill-text)';
+          }
+        });
+        renderAll();
+      }
+
+      function setCohort(cohortKey) {
+        activeCohort = cohortKey;
+        selectedPersonName = null;
+        document.querySelectorAll('.cohort-pill').forEach(btn => {
+          if (btn.getAttribute('data-cohort') === cohortKey) {
+            btn.classList.add('cohort-pill-active');
+            btn.style.color = '';
+          } else {
+            btn.classList.remove('cohort-pill-active');
+            btn.style.color = 'var(--pill-text)';
+          }
+        });
+        renderAll();
+      }
+
+      function openSyncModal() {
+        const modal = document.getElementById('syncModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeSyncModal() {
+        const modal = document.getElementById('syncModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function copyShareableSyncLink() {
+        const rawUrl = document.getElementById('gsheetUrlInput').value;
+        const id = extractSheetId(rawUrl) || syncConfig.sheetId || DEFAULT_SHEET_ID;
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        const shareParams = new URLSearchParams();
+        shareParams.set('sheetId', id);
+
+        const tDir = document.getElementById('tabDireksiInput').value.trim();
+        const tB25 = document.getElementById('tabBidi25Input').value.trim();
+        const tB24 = document.getElementById('tabBidi24Input').value.trim();
+        if (tDir && tDir !== 'Direksi') shareParams.set('tabDireksi', tDir);
+        if (tB25 && tB25 !== 'Bisnis Digital 2025') shareParams.set('tabBidi25', tB25);
+        if (tB24 && tB24 !== 'Bisnis Digital 2024') shareParams.set('tabBidi24', tB24);
+
+        const fullShareUrl = `${baseUrl}?${shareParams.toString()}`;
+        const tempInput = document.createElement('textarea');
+        tempInput.value = fullShareUrl;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showSyncFeedback('success', `Link Auto-Sync berhasil disalin: ${fullShareUrl}`);
+        } catch (_) {
+          showSyncFeedback('info', `Salin manual link ini: ${fullShareUrl}`);
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      function bindEvents() {
+        // Theme Switcher Buttons
+        document.querySelectorAll('.theme-switcher-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setTheme(btn.getAttribute('data-theme-btn'));
+          });
+        });
+
+        // Cohort Filter Pills
+        document.querySelectorAll('.cohort-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setCohort(btn.getAttribute('data-cohort'));
+          });
+        });
+
+        // Clicking Cohort Progress Cards in Left Bento Column
+        document.querySelectorAll('.cohort-progress-row').forEach(card => {
+          card.addEventListener('click', () => {
+            const target = card.getAttribute('data-cohort-card');
+            setCohort(activeCohort === target ? 'all' : target);
+          });
+        });
+
+        // Clear Bar Selection
+        document.getElementById('btnClearBarSelect').addEventListener('click', () => {
+          selectedPersonName = null;
+          renderAll();
+        });
+
+        // Series Visibility Toggles on Event Spline Chart
+        document.querySelectorAll('.series-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-series-idx'));
+            seriesVisibility[idx] = !seriesVisibility[idx];
+            btn.style.opacity = seriesVisibility[idx] ? '1' : '0.45';
+            renderAll();
+          });
+        });
+
+        // Table Search Input
+        document.getElementById('tableSearchInput').addEventListener('input', (e) => {
+          searchQuery = e.target.value || '';
+          const stats = computeCohortStats(activeCohort);
+          const allGroups = computeOverallGroupSummary();
+          renderDetailSection(stats, allGroups);
+        });
+
+        // Sync Modal Triggers
+        ['btnOpenSyncModal', 'btnOpenSyncModalMobile', 'btnOpenSyncModalTablet'].forEach(btnId => {
+          const el = document.getElementById(btnId);
+          if (el) el.addEventListener('click', openSyncModal);
+        });
+
+        document.getElementById('btnQuickSync').addEventListener('click', () => {
+          performLiveSync(false);
+        });
+
+        document.getElementById('btnCloseSyncModal').addEventListener('click', closeSyncModal);
+        document.getElementById('btnCancelSyncModal').addEventListener('click', closeSyncModal);
+        document.getElementById('syncModal').addEventListener('click', (e) => {
+          if (e.target.id === 'syncModal') closeSyncModal();
+        });
+
+        document.getElementById('btnCopyShareUrl').addEventListener('click', copyShareableSyncLink);
+
+        document.getElementById('btnConnectSheet').addEventListener('click', async () => {
+          const rawUrl = document.getElementById('gsheetUrlInput').value;
+          const id = extractSheetId(rawUrl);
+          if (!id) {
+            showSyncFeedback('error', 'Masukkan Link Google Sheets atau Spreadsheet ID terlebih dahulu.');
+            return;
+          }
+          syncConfig.sheetId = id;
+          syncConfig.tabDireksi = document.getElementById('tabDireksiInput').value.trim() || 'Direksi';
+          syncConfig.tabBidi25 = document.getElementById('tabBidi25Input').value.trim() || 'Bisnis Digital 2025';
+          syncConfig.tabBidi24 = document.getElementById('tabBidi24Input').value.trim() || 'Bisnis Digital 2024';
+          syncConfig.intervalMs = Number(document.getElementById('autoSyncSelect').value) || 0;
+
+          scheduleAutoSync();
+          await performLiveSync(false);
+        });
+
+        document.getElementById('btnResetSnapshot').addEventListener('click', () => {
+          liveRecords = cloneRecords(INITIAL_SNAPSHOT_DATA);
+          isLiveSynced = false;
+          lastSyncTime = null;
+          try {
+            localStorage.removeItem(STORAGE_KEY_DATA);
+          } catch (_) {}
+          updateSyncBadgeUI();
+          renderAll();
+          showSyncFeedback('success', 'Data berhasil dikembalikan ke snapshot awal (202 orang tanpa Dekom).');
+        });
+
+        // Responsive Chart Redraw on Resize
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            renderAll();
+          }, 180);
+        });
+      }
+
+      // =========================================================================
+      // 9. BOOTSTRAP ON LOAD
+      // =========================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        renderAll();
+        initSyncState();
+      });
+    })();
+  </script>
+</body>
+</html>
